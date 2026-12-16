@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#12233d;--gold:#c49a2c;--ink:#1a2332;--muted:#55627a;--bg:#f7f5ef;--line:#e3ddcf}
+*{box-sizing:border-box}body{margin:0;font-family:"Public Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+h1,h2{font-family:Oswald,sans-serif;color:var(--navy);line-height:1.15}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header{background:var(--navy);color:#fff;padding:14px 0}.brand{font-family:Oswald,sans-serif;letter-spacing:.04em;text-transform:uppercase}.brand span{color:var(--gold)}
+main{padding:48px 0 64px}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:30px;box-shadow:0 10px 30px rgba(18,35,61,.08)}
+label{display:block;font-weight:700;font-size:.92rem;margin:14px 0 6px}
+input[type=text],input[type=email]{width:100%;padding:12px;border:1px solid #c9c2ae;border-radius:8px;font-size:1rem;font-family:inherit}
+.btn{display:inline-block;background:var(--gold);color:#171106;font-weight:800;padding:14px 26px;border-radius:8px;text-decoration:none;border:0;cursor:pointer;font-size:1rem;font-family:inherit}
+.btn.secondary{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.small{font-size:.9rem;color:var(--muted)}
+.status{display:none;margin-top:14px;padding:12px;border-radius:8px}
+.status[data-kind=error]{background:#fbe7e7;border:1px solid #dfa3a3}
+.status[data-kind=info]{background:#eef2f9;border:1px solid #b9c8e2}
+.status[data-kind=success]{background:#e7f4e4;border:1px solid #9cc795}
+footer{background:var(--navy);color:#c8d4e8;padding:32px 0;font-size:.92rem}footer a{color:#e8eef8}
+audio{width:100%;margin:6px 0 14px}
+</style>
+<title>Your Downloads — Mortgage Free Movement</title>
+</head>
+<body>
+<header><div class="wrap"><div class="brand">Mortgage Free <span>Movement</span></div></div></header>
+<main><div class="wrap">
+
+<div class="card">
+<h1 id="heading">Your downloads</h1>
+<p id="intro">Loading your private access page…</p>
+<div id="content"></div>
+<div class="status" id="status" role="status"></div>
+<p class="small">Keep this link private — it is your key to your purchases. Trouble opening a file? Email <a href="mailto:hello@mortgagefreemovement.com">hello@mortgagefreemovement.com</a>.</p>
+</div>
+<script>
+(function(){
+var cfg=window.MFM_CONFIG||{};
+var q=new URLSearchParams(window.location.search);
+var t=q.get('t')||'',sid=q.get('session_id')||'';
+var content=document.getElementById('content'),intro=document.getElementById('intro'),status=document.getElementById('status'),heading=document.getElementById('heading');
+function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function fail(m){intro.textContent='';status.textContent=m;status.setAttribute('data-kind','error');status.style.display='block';}
+if(!t&&!sid){fail('This link is missing its access key. Please open the private link from your order email.');return;}
+var url=cfg.SUPABASE_URL+'/functions/v1/access?'+(t?'t='+encodeURIComponent(t):'session_id='+encodeURIComponent(sid));
+var tries=0;
+function load(){
+tries++;
+fetch(url,{headers:{apikey:cfg.SUPABASE_ANON_KEY,Authorization:'Bearer '+cfg.SUPABASE_ANON_KEY}})
+.then(function(r){return r.json().catch(function(){return{};}).then(function(d){
+if(d.pending&&tries<10){intro.textContent='Finishing your order…';setTimeout(load,3000);return;}
+if(!d.ok){fail(d.error||'This link is not valid. Please use the link from your order email.');return;}
+heading.textContent=d.first_name?('Welcome, '+d.first_name):'Your downloads';
+intro.textContent='Everything you have purchased is below.';
+var h='';
+if(d.ebook){h+='<h2 id="ebook">'+esc(d.ebook.title)+'</h2><p><a class="btn" href="'+esc(d.ebook.download)+'">Download the PDF</a></p><p class="small">On a phone: open the PDF, tap Share, then Save to Files (iPhone) or Download (Android).</p>';}
+if(d.audiobook){h+='<h2 id="audiobook">Audiobook</h2>';
+if(d.audiobook.full&&d.audiobook.full.download)h+='<p><a class="btn secondary" href="'+esc(d.audiobook.full.download)+'">Download full audiobook</a></p>';
+(d.audiobook.chapters||[]).forEach(function(c){h+='<p><strong>Chapter '+esc(c.n)+': '+esc(c.title)+'</strong></p>'+(c.play?'<audio controls preload="none" src="'+esc(c.play)+'"></audio>':'')+(c.download?'<p class="small"><a href="'+esc(c.download)+'">Download chapter</a></p>':'');});}
+if(d.course){h+='<h2 id="course">Companion Course</h2>';
+(d.course.lessons||[]).forEach(function(l){h+='<p><strong>Lesson '+esc(l.n)+': '+esc(l.title)+'</strong>'+(l.goes_with?' <span class="small">('+esc(l.goes_with)+')</span>':'')+'</p>'+(l.play?'<audio controls preload="none" src="'+esc(l.play)+'"></audio>':'')+(l.sheet?'<p class="small"><a href="'+esc(l.sheet)+'">Download worksheet</a></p>':'');});}
+if(!h)h='<p>No items found on this account yet. If you just ordered, wait a minute and refresh, or check your order email.</p>';
+content.innerHTML=h;
+if(window.location.hash){var el=document.querySelector(window.location.hash);if(el)el.scrollIntoView();}
+});})
+.catch(function(){if(tries<10){setTimeout(load,3000);}else{fail('We could not load your downloads. Please refresh, or contact hello@mortgagefreemovement.com.');}});
+}
+load();
+})();
+</script>
+
+</div></main>
+<footer><div class="wrap">
+<p><strong>Mortgage Free Movement</strong> · Beacham Enterprises<br>15985 Preserve Marketplace Blvd, Odessa, FL 33556<br><a href="mailto:hello@mortgagefreemovement.com">hello@mortgagefreemovement.com</a></p>
+<p><a href="/">Home</a> · <a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Service</a></p>
+<p class="small" style="color:#93a7c4">Education only — not a lender, broker, or bank. No payoff, savings, or income result is guaranteed.</p>
+</div></footer>
+<script src="/assets/config.js"></script>
+</body>
+</html>
