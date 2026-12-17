@@ -1,7 +1,7 @@
 # Mortgage Free Movement — root site
 
 Static GitHub Pages site for **mortgagefreemovement.com** (homeowner book /
-free-class site). The Remote MPA funnel lives separately at
+free-class site). The Remote MPS funnel lives separately at
 join.mortgagefreemovement.com in the `mortgagefreemovement` repo.
 
 - `index.html` — free on-demand class registration + The FLIP Method book ($4.99 PDF, optional $12 audiobook)
