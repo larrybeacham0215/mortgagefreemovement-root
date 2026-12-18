@@ -32,11 +32,11 @@ audio{width:100%;margin:6px 0 14px}
 
 <div class="card">
 <h1>Your book order is confirmed</h1>
-<p>Your copy of <em>The FLIP Method</em> is being delivered to your email with your private download page. Before you go, one optional add-on:</p>
-<h2>FLIP Method Companion Course — $37.00</h2>
-<p>Go deeper with the companion course lessons and worksheets that walk alongside the book, delivered on the same private access page.</p>
+<p>Your copy of <em>The FLIP Method - eBook</em> is being delivered to your email with your private download page. Before you go, one optional add-on:</p>
+<h2>The FLIP Method - Companion Course — $37.00</h2>
+<p>Go deeper with the lessons and worksheets that walk alongside the book, delivered on the same private access page.</p>
 <p class="small">If you add the course, <strong>$37.00 will be charged to the same card you just used</strong> — no need to re-enter it. This is optional, one-time, and educational only; no payoff or savings result is guaranteed.</p>
-<p><button class="btn" id="accept" style="width:100%">Yes — Add the Companion Course for $37.00</button></p>
+<p><button class="btn" id="accept" style="width:100%">Yes — Add The FLIP Method - Companion Course for $37.00</button></p>
 <p><button class="btn secondary" id="decline" style="width:100%">No thanks — take me to my book</button></p>
 <div class="status" id="status" role="status"></div>
 </div>
@@ -56,7 +56,7 @@ fetch(cfg.SUPABASE_URL+'/functions/v1/upsell',{method:'POST',headers:{'Content-T
 if(d.url){window.location.href=d.url;return;}
 if(d.redirect){window.location.href=d.redirect;return;}
 throw new Error(d.error||'The course could not be added.');});})
-.catch(function(err){accept.disabled=false;decline.disabled=false;accept.textContent='Yes — Add the Companion Course for $37.00';setStatus((err.message||'Something went wrong.')+' Your book order is unaffected — you can continue to your download below.','error');});
+.catch(function(err){accept.disabled=false;decline.disabled=false;accept.textContent='Yes — Add The FLIP Method - Companion Course for $37.00';setStatus((err.message||'Something went wrong.')+' Your book order is unaffected — you can continue to your download below.','error');});
 });
 })();
 </script>

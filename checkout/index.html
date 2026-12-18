@@ -31,7 +31,7 @@ audio{width:100%;margin:6px 0 14px}
 <main><div class="wrap">
 
 <div class="card">
-<h1>Get The FLIP Method</h1>
+<h1>Get The FLIP Method - eBook</h1>
 <p>Instant PDF download by Larry Beacham, delivered to your email and your private download page right after checkout.</p>
 <form id="checkout-form" novalidate>
 <label for="first_name">First name</label>
@@ -40,8 +40,8 @@ audio{width:100%;margin:6px 0 14px}
 <input type="email" id="email" name="email" autocomplete="email" required>
 <label style="display:flex;gap:10px;align-items:flex-start;font-weight:400">
 <input type="checkbox" id="audiobook" name="audiobook" style="margin-top:4px">
-<span><strong>Add the audiobook — $12.00.</strong> Listen chapter by chapter on your private access page, with downloads included.</span></label>
-<p style="font-size:1.1rem"><strong>Total today: <span id="total">$4.99</span></strong> <span class="small">(book PDF $4.99<span id="audio-note"></span>)</span></p>
+<span><strong>Add The FLIP Method - Audiobook — $12.00.</strong> Listen chapter by chapter on your private access page, with downloads included.</span></label>
+<p style="font-size:1.1rem"><strong>Total today: <span id="total">$4.99</span></strong> <span class="small">(The FLIP Method - eBook $4.99<span id="audio-note"></span>)</span></p>
 <p><button class="btn" type="submit" id="pay-btn" style="width:100%">Continue to Secure Checkout</button></p>
 <div class="status" id="status" role="status"></div>
 <p class="small">Payment is processed securely by Stripe; we never see or store your card number. By ordering you agree to our <a href="/terms.html">Terms of Service</a> and <a href="/privacy.html">Privacy Policy</a>. This is an educational book — not a loan, refinance, or debt-relief service, and no payoff or savings result is guaranteed.</p>
@@ -52,7 +52,7 @@ audio{width:100%;margin:6px 0 14px}
 var cfg=window.MFM_CONFIG||{};
 var form=document.getElementById('checkout-form'),status=document.getElementById('status'),btn=document.getElementById('pay-btn');
 var audio=document.getElementById('audiobook'),total=document.getElementById('total'),note=document.getElementById('audio-note');
-audio.addEventListener('change',function(){total.textContent=audio.checked?'$16.99':'$4.99';note.textContent=audio.checked?' + audiobook $12.00':'';});
+audio.addEventListener('change',function(){total.textContent=audio.checked?'$16.99':'$4.99';note.textContent=audio.checked?' + The FLIP Method - Audiobook $12.00':'';});
 function setStatus(m,k){status.textContent=m;status.setAttribute('data-kind',k);status.style.display='block';}
 form.addEventListener('submit',function(e){e.preventDefault();
 var first=form.first_name.value.trim(),email=form.email.value.trim().toLowerCase();
