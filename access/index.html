@@ -25,6 +25,7 @@ footer{background:var(--navy);color:#c8d4e8;padding:32px 0;font-size:.92rem}foot
 .locked{border:2px dashed #c9b98a;background:#fdfaf2;border-radius:12px;padding:22px;margin:22px 0}.locked h2{margin-top:0}.price{font-size:1.35rem;font-weight:800;color:var(--navy)}
 .bookmark{background:#eef2f9;border:2px solid var(--navy);border-radius:12px;padding:18px 20px;margin:20px 0}.bookmark strong{color:var(--navy)}.bookmark p{margin:6px 0}
 audio,video{width:100%;margin:6px 0 14px}video{aspect-ratio:16/9;background:#12233d;border-radius:10px}
+.ebook-cover{display:block;width:min(320px,82vw);height:auto;margin:14px 0 20px}
 </style>
 <title>Your Downloads — Mortgage Free Movement</title>
 </head>
@@ -66,7 +67,7 @@ if(!d.ok){fail(d.error||'This link is not valid. Please use the link from your o
 heading.textContent=d.first_name?('Welcome, '+d.first_name):'Your downloads';
 intro.textContent='Everything you have purchased is below. Anything locked can be added right here.'; if(unlocked&&(d.items||[]).indexOf(unlocked)<0&&tries<10){intro.textContent='Payment received — unlocking your purchase…';setTimeout(load,3000);}
 var h='';
-if(d.ebook){h+='<h2 id="ebook">'+esc(d.ebook.title)+'</h2><p><a class="btn" href="'+esc(d.ebook.download)+'">Download the PDF</a></p><p class="small">On a phone: open the PDF, tap Share, then Save to Files (iPhone) or Download (Android).</p>';}
+if(d.ebook){h+='<h2 id="ebook">'+esc(d.ebook.title)+'</h2><img class="ebook-cover" src="/assets/flip-method-cover.svg" alt="The FLIP Method book cover by Larry Beacham" width="640" height="874"><p><a class="btn" href="'+esc(d.ebook.download)+'">Download the PDF</a></p><p class="small">On a phone: open the PDF, tap Share, then Save to Files (iPhone) or Download (Android).</p>';}
 if(d.audiobook){h+='<h2 id="audiobook">The FLIP Method - Audiobook</h2>';
 if(d.audiobook.full&&d.audiobook.full.download)h+='<p><a class="btn secondary" href="'+esc(d.audiobook.full.download)+'">Download full audiobook</a></p>';
 (d.audiobook.chapters||[]).forEach(function(c){h+='<p><strong>Chapter '+esc(c.n)+': '+esc(c.title)+'</strong></p>'+(c.play?'<audio controls preload="none" src="'+esc(c.play)+'"></audio>':'')+(c.download?'<p class="small"><a href="'+esc(c.download)+'">Download chapter</a></p>':'');});}
