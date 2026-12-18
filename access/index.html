@@ -22,6 +22,7 @@ input[type=text],input[type=email]{width:100%;padding:12px;border:1px solid #c9c
 .status[data-kind=info]{background:#eef2f9;border:1px solid #b9c8e2}
 .status[data-kind=success]{background:#e7f4e4;border:1px solid #9cc795}
 footer{background:var(--navy);color:#c8d4e8;padding:32px 0;font-size:.92rem}footer a{color:#e8eef8}
+.locked{border:2px dashed #c9b98a;background:#fdfaf2;border-radius:12px;padding:22px;margin:22px 0}.locked h2{margin-top:0}.price{font-size:1.35rem;font-weight:800;color:var(--navy)}
 audio,video{width:100%;margin:6px 0 14px}video{aspect-ratio:16/9;background:#12233d;border-radius:10px}
 </style>
 <title>Your Downloads — Mortgage Free Movement</title>
@@ -37,11 +38,12 @@ audio,video{width:100%;margin:6px 0 14px}video{aspect-ratio:16/9;background:#122
 <div class="status" id="status" role="status"></div>
 <p class="small">Keep this link private — it is your key to your purchases. Trouble opening a file? Email <a href="mailto:hello@mortgagefreemovement.com">hello@mortgagefreemovement.com</a>.</p>
 </div>
+<script src="/assets/config.js"></script>
 <script>
 (function(){
 var cfg=window.MFM_CONFIG||{};
 var q=new URLSearchParams(window.location.search);
-var t=q.get('t')||'',sid=q.get('session_id')||'';
+var t=q.get('t')||'',sid=q.get('session_id')||'',unlocked=q.get('unlocked')||'';
 var content=document.getElementById('content'),intro=document.getElementById('intro'),status=document.getElementById('status'),heading=document.getElementById('heading');
 function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function fail(m){intro.textContent='';status.textContent=m;status.setAttribute('data-kind','error');status.style.display='block';}
@@ -55,7 +57,7 @@ fetch(url,{headers:{apikey:cfg.SUPABASE_ANON_KEY,Authorization:'Bearer '+cfg.SUP
 if(d.pending&&tries<10){intro.textContent='Finishing your order…';setTimeout(load,3000);return;}
 if(!d.ok){fail(d.error||'This link is not valid. Please use the link from your order email.');return;}
 heading.textContent=d.first_name?('Welcome, '+d.first_name):'Your downloads';
-intro.textContent='Everything you have purchased is below.';
+intro.textContent='Everything you have purchased is below. Anything locked can be added right here.'; if(unlocked&&(d.items||[]).indexOf(unlocked)<0&&tries<10){intro.textContent='Payment received — unlocking your purchase…';setTimeout(load,3000);}
 var h='';
 if(d.ebook){h+='<h2 id="ebook">'+esc(d.ebook.title)+'</h2><p><a class="btn" href="'+esc(d.ebook.download)+'">Download the PDF</a></p><p class="small">On a phone: open the PDF, tap Share, then Save to Files (iPhone) or Download (Android).</p>';}
 if(d.audiobook){h+='<h2 id="audiobook">Audiobook</h2>';
@@ -63,8 +65,27 @@ if(d.audiobook.full&&d.audiobook.full.download)h+='<p><a class="btn secondary" h
 (d.audiobook.chapters||[]).forEach(function(c){h+='<p><strong>Chapter '+esc(c.n)+': '+esc(c.title)+'</strong></p>'+(c.play?'<audio controls preload="none" src="'+esc(c.play)+'"></audio>':'')+(c.download?'<p class="small"><a href="'+esc(c.download)+'">Download chapter</a></p>':'');});}
 if(d.course){h+='<h2 id="course">Companion Course</h2>';
 (d.course.lessons||[]).forEach(function(l){h+='<p><strong>Lesson '+esc(l.n)+': '+esc(l.title)+'</strong>'+(l.goes_with?' <span class="small">('+esc(l.goes_with)+')</span>':'')+'</p>'+(l.play?'<video controls playsinline preload="metadata" src="'+esc(l.play)+'"></video>':'')+(l.sheet?'<p class="small"><a href="'+esc(l.sheet)+'">Download worksheet</a></p>':'');});}
+
+(d.locked||[]).forEach(function(l){
+ var isAudio=l.item==='audiobook';
+ h+='<section class="locked" id="'+esc(l.item)+'"><h2>🔒 '+(isAudio?'Audiobook':'Companion Course')+'</h2>'
+ +(isAudio?'<p>Listen chapter by chapter in your browser, or download the full audiobook to your device.</p>':'<p>Watch the companion-course lessons and download the worksheets, right on this page.</p>')
+ +'<p class="price">$'+(l.price_cents/100).toFixed(2)+' one-time</p>'
+ +'<p><button type="button" class="btn unlock-btn" data-item="'+esc(l.item)+'">Unlock the '+(isAudio?'audiobook':'companion course')+' — $'+(l.price_cents/100).toFixed(0)+'</button></p>'
+ +'<p class="small">Secure checkout by Stripe. After payment you return to this page and it is unlocked.</p></section>';
+});
 if(!h)h='<p>No items found on this account yet. If you just ordered, wait a minute and refresh, or check your order email.</p>';
 content.innerHTML=h;
+content.querySelectorAll('.unlock-btn').forEach(function(b){b.addEventListener('click',function(){
+ b.disabled=true;b.textContent='Opening secure checkout…';
+ fetch(cfg.SUPABASE_URL+'/functions/v1/access',{method:'POST',headers:{apikey:cfg.SUPABASE_ANON_KEY,Authorization:'Bearer '+cfg.SUPABASE_ANON_KEY,'Content-Type':'application/json'},body:JSON.stringify({t:d.token||t,item:b.getAttribute('data-item')})})
+ .then(function(r){return r.json();}).then(function(x){
+   if(x.url){window.location.href=x.url;return;}
+   if(x.redirect){window.location.href=x.redirect;return;}
+   b.disabled=false;b.textContent='Try again';fail(x.error||'Checkout could not start. Please try again.');
+ }).catch(function(){b.disabled=false;b.textContent='Try again';fail('Checkout could not start. Please try again.');});
+});});
+
 if(window.location.hash){var el=document.querySelector(window.location.hash);if(el)el.scrollIntoView();}
 });})
 .catch(function(){if(tries<10){setTimeout(load,3000);}else{fail('We could not load your downloads. Please refresh, or contact hello@mortgagefreemovement.com.');}});
@@ -79,6 +100,5 @@ load();
 <p><a href="/">Home</a> · <a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Service</a></p>
 <p class="small" style="color:#93a7c4">Education only — not a lender, broker, or bank. No payoff, savings, or income result is guaranteed.</p>
 </div></footer>
-<script src="/assets/config.js"></script>
 </body>
 </html>
