@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Mortgage Loan Calculator | Mortgage Free Movement</title>
+<meta property="og:title" content="Free Mortgage Loan Calculator | Mortgage Free Movement">
+<meta property="og:image" content="https://mortgagefreemovement.com/assets/images/mfm-flip-share-og-1200x630.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mortgagefreemovement.com/assets/images/mfm-flip-share-og-1200x630.jpg">
+<link rel="icon" href="/assets/images/mfm-flip-favicon.ico">
+<style>html,body{margin:0;padding:0;background:#fff}</style>
+</head>
+<body>
+<!-- Mortgage Free Movement | Loan calculator (/calculator). Single paste for one Custom JS/HTML element. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@1,8..60,400;1,8..60,500;1,8..60,600&display=swap" rel="stylesheet">
+<style>
+.mfm{
+  --navy-deep:#061221; --navy:#0e2034; --steel:#667d94; --stone:#f4f1ed; --graphite:#272f37;
+  --ember:#ec6f00; --teal:#006d93; --border:#d3d8de; --muted:#4d5660; --white:#fff;
+  --font-display:"Archivo",ui-sans-serif,system-ui,sans-serif;
+  --font-sans:"DM Sans",ui-sans-serif,system-ui,sans-serif;
+  --font-serif:"Source Serif 4",Georgia,ui-serif,serif;
+}
+.mfm *{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+.mfm{font-family:var(--font-sans);color:var(--graphite);background:#fff;line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
+.mfm img{max-width:100%;display:block}
+.mfm a{color:inherit}
+.mfm h1,.mfm h2,.mfm h3,.mfm h4{font-family:var(--font-display);letter-spacing:-.02em;color:var(--navy-deep);line-height:1.08}
+.mfm h2{font-weight:700;font-size:clamp(1.9rem,6vw,2.75rem);margin-top:.9rem}
+.mfm h3{font-weight:700;font-size:1.2rem;line-height:1.25}
+.mfm .container{width:100%;max-width:1240px;margin-inline:auto;padding-inline:1.25rem}
+.mfm .eyebrow{font-family:var(--font-sans);letter-spacing:.22em;text-transform:uppercase;color:var(--steel);font-size:.72rem;font-weight:600;display:block}
+.mfm .section{padding:4.5rem 0}
+.mfm .bg-stone{background:var(--stone)}
+.mfm .lead{font-size:1.1rem;color:var(--muted);max-width:44rem;margin-top:1.1rem}
+.mfm .btn-cta{background:var(--ember);color:#fff;font-weight:600;font-family:var(--font-display);letter-spacing:.01em;box-shadow:0 10px 30px -10px rgba(236,111,0,.6);border-radius:.5rem;display:inline-flex;align-items:center;justify-content:center;gap:.55rem;padding:1rem 1.75rem;border:0;cursor:pointer;font-size:1rem;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s;line-height:1.2;text-align:center}
+.mfm .btn-cta:hover{background:#e06800;transform:translateY(-1px)}
+.mfm .btn-cta svg{width:20px;height:20px;flex:none}
+.mfm .wordmark{display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;color:#fff;font-family:var(--font-display);font-weight:800;font-size:1.05rem;letter-spacing:.01em;line-height:1}
+.mfm .wordmark .wm-mark{width:34px;height:34px;border-radius:9px;background:var(--ember);display:grid;place-items:center;color:#fff;flex:none}
+.mfm .wordmark .wm-mark svg{width:19px;height:19px}
+.mfm .wordmark .wm-txt{display:flex;flex-direction:column;gap:2px;white-space:nowrap}
+@media(max-width:420px){.mfm .wordmark{font-size:.95rem;gap:.45rem}.mfm .wordmark .wm-mark{width:30px;height:30px}}
+.mfm .wordmark .wm-txt{gap:3px;text-transform:uppercase;letter-spacing:.07em}
+.mfm .wordmark .wm-txt b{font-size:.72rem;font-weight:700;letter-spacing:.16em;color:#fff}
+.mfm .wordmark .wm-accent{font-family:var(--font-display);font-weight:800;font-size:1.15rem;letter-spacing:.06em;color:var(--ember);line-height:1}
+@media(max-width:420px){.mfm .wordmark .wm-txt b{font-size:.64rem}.mfm .wordmark .wm-accent{font-size:1rem}}
+.mfm .wordmark .wm-txt small{font-family:var(--font-sans);font-weight:600;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.mfm .wordmark.ph .wm-txt b{font-weight:700;color:rgba(255,255,255,.9)}
+.mfm .site-header{position:sticky;top:0;z-index:50;background:rgba(6,18,33,.96);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.08)}
+.mfm .site-header .container{display:flex;align-items:center;justify-content:space-between;height:68px}
+.mfm .site-header img{height:46px;width:auto}
+.mfm .header-note{display:none;color:rgba(255,255,255,.7);font-size:.9rem}
+@media(min-width:760px){.mfm .header-note{display:block}.mfm .site-header .container{height:76px}.mfm .site-header img{height:54px}}
+.mfm .hero-chip{display:inline-flex;align-items:center;gap:.6rem;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);border-radius:999px;padding:.4rem .9rem;font-size:.78rem;font-weight:600;letter-spacing:.04em;color:#fff}
+.mfm .hero-chip .dot{width:8px;height:8px;border-radius:50%;background:var(--ember);box-shadow:0 0 0 4px rgba(236,111,0,.25)}
+@keyframes feed{0%,22%{transform:translateY(0)}28%,50%{transform:translateY(-100%)}56%,72%{transform:translateY(-200%)}78%,94%{transform:translateY(-300%)}100%{transform:translateY(0)}}
+.mfm .play{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;background:none;border:0;cursor:pointer}
+.mfm .play span{width:72px;height:72px;border-radius:50%;background:var(--ember);display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(0,0,0,.5),0 0 0 8px rgba(255,255,255,.12);transition:transform .2s}
+.mfm .play:hover span{transform:scale(1.07)}
+.mfm .play svg{width:34px;height:34px;color:#fff;margin-left:3px}
+.mfm .step{background:var(--stone);border-radius:16px;padding:1.6rem;position:relative}
+.mfm .step h3{margin-top:.7rem}
+.mfm .step p{margin-top:.55rem;color:var(--muted)}
+.mfm .class-head{display:grid;gap:1.2rem}
+.mfm .segments{display:grid;gap:.9rem;margin-top:2.5rem;counter-reset:seg}
+.mfm .seg{background:#fff;border:1px solid var(--border);border-radius:14px;padding:1.2rem 1.3rem;display:grid;grid-template-columns:auto 1fr auto;gap:.2rem 1rem;align-items:start}
+.mfm .seg .num{font-family:var(--font-display);font-weight:800;font-size:1.6rem;color:var(--ember);line-height:1.1}
+.mfm .seg h3{font-size:1.05rem}
+.mfm .seg p{grid-column:2/4;color:var(--muted);font-size:.95rem;margin-top:.2rem}
+.mfm .seg .min{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--steel);white-space:nowrap;padding-top:.2rem}
+@media(min-width:860px){.mfm .segments{grid-template-columns:repeat(2,1fr);gap:1.1rem}.mfm .seg.wide{grid-column:1/-1}}
+.mfm .after{margin-top:2rem;background:var(--navy-deep);color:#fff;border-radius:18px;padding:1.8rem;display:grid;gap:1rem}
+.mfm .after h3{color:#fff;font-size:1.35rem}
+.mfm .after p{color:rgba(255,255,255,.8)}
+.mfm .after .tag{display:inline-block;background:rgba(236,111,0,.2);color:#ffb878;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border-radius:999px;padding:.3rem .7rem;margin-bottom:.6rem}
+@media(min-width:860px){.mfm .after{grid-template-columns:1.4fr 1fr;align-items:center;padding:2.2rem 2.6rem}}
+.mfm .vp-play{position:relative;width:78px;height:78px;border-radius:50%;background:var(--ember);display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(0,0,0,.45),0 0 0 10px rgba(255,255,255,.08);transition:transform .2s}
+.mfm .vp-play svg{width:36px;height:36px;margin-left:4px}
+.mfm .vp-label{position:relative;font-family:var(--font-display);font-weight:700;font-size:.95rem;letter-spacing:.06em;text-transform:uppercase}
+.mfm .how{background:#fff;border-radius:16px;padding:1.5rem;border:1px solid var(--border)}
+.mfm .how p{color:var(--muted);margin-top:.5rem;font-size:.97rem}
+.mfm details{background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.mfm summary{list-style:none;cursor:pointer;padding:1.1rem 1.3rem;font-family:var(--font-display);font-weight:600;color:var(--navy-deep);display:flex;justify-content:space-between;gap:1rem;align-items:center;font-size:1.02rem;line-height:1.3}
+.mfm summary::-webkit-details-marker{display:none}
+.mfm summary::after{content:"+";font-size:1.5rem;color:var(--ember);font-weight:500;line-height:1;flex:none;transition:transform .2s}
+.mfm details[open] summary::after{transform:rotate(45deg)}
+.mfm .site-footer{background:var(--navy-deep);color:rgba(255,255,255,.7);padding:3rem 0 5.5rem;font-size:.9rem}
+.mfm .site-footer .top{display:flex;flex-direction:column;gap:1.5rem;align-items:flex-start}
+.mfm .site-footer .logos{display:flex;gap:1.4rem;align-items:center}
+.mfm .site-footer .logos img:first-child{height:64px;width:auto}
+.mfm .site-footer .logos img:last-child{height:46px;width:auto;border-radius:6px}
+.mfm .site-footer nav{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem}
+.mfm .site-footer nav a{color:rgba(255,255,255,.8);text-decoration:none}
+.mfm .site-footer nav a:hover{text-decoration:underline}
+.mfm .disclaimer{margin-top:1.8rem;padding-top:1.6rem;border-top:1px solid rgba(255,255,255,.12);font-size:.82rem;line-height:1.6;color:rgba(255,255,255,.6);display:grid;gap:.6rem}
+.mfm .disclaimer strong{color:rgba(255,255,255,.85)}
+.mfm .copy{margin-top:1.2rem;font-size:.8rem;color:rgba(255,255,255,.5)}
+@media(min-width:860px){.mfm .site-footer{padding-bottom:3rem}.mfm .site-footer .top{flex-direction:row;justify-content:space-between;align-items:center}}
+.mfm dialog{border:0;border-radius:18px;padding:0;max-width:min(520px,94vw);width:100%;box-shadow:0 40px 90px rgba(0,0,0,.6);margin:auto}
+.mfm dialog::backdrop{background:rgba(6,18,33,.78);backdrop-filter:blur(3px)}
+.mfm dialog .x{position:absolute;top:.6rem;right:.8rem;border:0;background:none;font-size:1.8rem;line-height:1;color:var(--steel);cursor:pointer;z-index:2}
+.mfm dialog.estimate{max-width:min(620px,94vw);padding:1.2rem;background:#fff}
+.mfm dialog.estimate img{width:100%;height:auto;max-height:80vh;object-fit:contain}
+.mfm dialog.estimate p{font-size:.85rem;color:var(--muted);margin-top:.6rem;text-align:center}
+.mfm .header-note{display:block;font-size:.8rem}
+@media(min-width:760px){.mfm .header-note{font-size:.9rem}}
+.mfm .cp-hero{position:relative;overflow:hidden;background:var(--navy-deep);color:#fff;padding:3rem 0 4rem;text-align:center}
+.mfm .cp-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 70% at 50% 20%,#16304d 0%,#0a1a2d 55%,#061221 100%)}
+.mfm .cp-hero .container{position:relative;z-index:2;max-width:980px}
+.mfm .cp-hero h1{font-weight:800;color:#fff;font-size:clamp(2.1rem,7vw,3.4rem);line-height:1.04;margin-top:1.1rem}
+.mfm .cp-hero .sub{font-family:var(--font-serif);font-style:italic;font-weight:500;font-size:1.3rem;color:#f0b27a;margin-top:.9rem}
+.mfm .cp-hero p.body{color:rgba(255,255,255,.82);font-size:1.05rem;margin:.8rem auto 0;max-width:36rem}
+.mfm .cp-video{margin-top:2rem;position:relative;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#0b0f14;box-shadow:0 30px 60px -24px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08)}
+.mfm .cp-video iframe,.mfm .cp-video video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.mfm .cp-video-inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;background:radial-gradient(80% 90% at 50% 40%,#173353 0%,#0b1c30 60%,#061221 100%);color:#fff}
+.mfm .cp-video-inner::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:36px 36px}
+.mfm .cp-video .vp-label{font-size:1rem}
+.mfm .cp-book{margin-top:2.2rem;display:flex;flex-direction:column;align-items:center;gap:.9rem}
+.mfm .cp-book-lead{font-family:var(--font-display);font-weight:700;font-size:1.25rem;color:#fff}
+.mfm .cp-book .micro{font-size:.88rem;color:rgba(255,255,255,.62);max-width:30rem}
+.mfm .after-btn{display:flex;justify-content:flex-start}
+@media(min-width:860px){.mfm .after-btn{justify-content:flex-end}}
+.mfm .site-footer{padding-bottom:3rem}
+
+.mfm .calc-hero{position:relative;overflow:hidden;background:var(--navy-deep);color:#fff;padding:2.6rem 0 3.4rem;text-align:center}
+.mfm .calc-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 70% at 50% 20%,#16304d 0%,#0a1a2d 55%,#061221 100%)}
+.mfm .calc-hero .container{position:relative;z-index:2;max-width:760px}
+.mfm .calc-hero h1{font-weight:800;color:#fff;font-size:clamp(2rem,7vw,3.1rem);line-height:1.05;margin-top:1.1rem}
+.mfm .calc-hero .sub{font-family:var(--font-serif);font-style:italic;font-weight:500;font-size:1.2rem;color:#f0b27a;margin-top:.8rem}
+.mfm .calc-hero p.body{color:rgba(255,255,255,.82);font-size:1.02rem;margin:.8rem auto 0;max-width:34rem}
+.mfm .card{background:#fff;color:var(--graphite);border-radius:18px;padding:1.4rem 1.25rem;margin-top:1.8rem;text-align:left;box-shadow:0 30px 60px -24px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08)}
+.mfm .card h2{font-size:1.4rem;margin-top:0}
+.mfm .card .hint{color:var(--muted);font-size:.93rem;margin-top:.4rem}
+.mfm #gate-form{margin-top:1rem;min-height:300px}
+.mfm #gate-form iframe{width:100%;min-height:300px;border:0}
+.mfm .privacy{font-size:.8rem;color:var(--muted);margin-top:.8rem}
+.mfm #calc-wrap{display:none}
+.mfm.unlocked #calc-wrap{display:block}
+.mfm.unlocked #gate{display:none}
+.mfm .calc-grid{display:grid;gap:1rem;margin-top:1.1rem}
+.mfm .fld label{display:block;font-family:var(--font-display);font-weight:600;font-size:.95rem;color:var(--navy-deep);margin-bottom:.3rem}
+.mfm .fld .help{display:block;font-size:.8rem;color:var(--muted);margin-top:.25rem;line-height:1.4}
+.mfm .inp{position:relative}
+.mfm .inp input{width:100%;font:inherit;font-size:1.05rem;padding:.85rem .9rem;border:1.5px solid #c5ccd4;border-radius:8px;background:#fff;color:var(--navy-deep);-webkit-appearance:none;appearance:none}
+.mfm .inp input:focus{outline:none;border-color:var(--ember);box-shadow:0 0 0 3px rgba(236,111,0,.2)}
+.mfm .inp.pre input{padding-left:1.8rem}
+.mfm .inp.suf input{padding-right:2.6rem}
+.mfm .inp .u{position:absolute;top:50%;transform:translateY(-50%);color:var(--steel);font-weight:600;pointer-events:none}
+.mfm .inp .u.l{left:.85rem}.mfm .inp .u.r{right:.85rem;font-size:.85rem}
+.mfm .opt-box{margin-top:1.2rem;border-top:1px dashed var(--border);padding-top:1rem}
+.mfm .opt-box h3{font-size:1rem}
+.mfm .opt-box p{font-size:.88rem;color:var(--muted);margin-top:.2rem}
+.mfm .err{display:none;margin-top:1rem;background:#fff3e8;border:1px solid #f4c9a1;color:#7a3b00;border-radius:10px;padding:.8rem 1rem;font-size:.92rem}
+.mfm .btn-row{display:flex;flex-direction:column;gap:.7rem;margin-top:1.3rem}
+.mfm .btn-ghost{background:none;border:0;color:var(--teal);font-weight:600;font-family:var(--font-display);cursor:pointer;font-size:.95rem;padding:.4rem;text-decoration:underline}
+.mfm #results{display:none;margin-top:1.4rem}
+.mfm #results.show{display:block}
+.mfm .res-card{background:var(--stone);border-radius:14px;padding:1.2rem;margin-top:1rem}
+.mfm .res-card:first-child{margin-top:0}
+.mfm .res-lbl{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--steel);font-weight:700}
+.mfm .res-big{font-family:var(--font-display);font-weight:800;font-size:2.1rem;color:var(--navy-deep);letter-spacing:-.02em;line-height:1.1;margin-top:.25rem}
+.mfm .res-big small{font-size:1rem;font-weight:600;color:var(--muted);letter-spacing:0}
+.mfm .res-txt{font-size:.93rem;color:var(--muted);margin-top:.4rem}
+.mfm .bar{display:flex;height:34px;border-radius:9px;overflow:hidden;margin-top:.9rem;background:#e4e8ec}
+.mfm .bar .bi{background:var(--ember);min-width:2px;transition:width .5s}
+.mfm .bar .bp{background:var(--teal);min-width:2px;transition:width .5s}
+.mfm .legend{display:flex;justify-content:space-between;gap:.8rem;margin-top:.6rem;font-size:.88rem}
+.mfm .legend b{display:block;font-family:var(--font-display);font-size:1.02rem;color:var(--navy-deep)}
+.mfm .legend .k{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:.4rem}
+.mfm .legend .r{text-align:right}
+.mfm .soft{background:#eef4f8;border:1px solid #cfe0ea;color:#25465a;border-radius:10px;padding:.8rem 1rem;font-size:.92rem;margin-top:.6rem}
+.mfm .next{margin-top:1.4rem;background:var(--navy-deep);color:#fff;border-radius:18px;padding:1.6rem 1.3rem;text-align:center}
+.mfm .next h3{color:#fff;font-size:1.4rem}
+.mfm .next p{color:rgba(255,255,255,.8);margin-top:.5rem;font-size:.97rem}
+.mfm .next .btn-cta{margin-top:1.1rem;width:100%}
+.mfm .next .alt{display:inline-block;margin-top:1rem;color:#f0b27a;font-weight:600;font-size:.95rem}
+.mfm .note-sec{padding:2rem 0 3rem;background:var(--stone)}
+.mfm .note-sec .container{max-width:760px}
+.mfm .note-sec p{font-size:.9rem;color:var(--muted)}
+.mfm .site-footer{padding-bottom:3rem}
+@media(min-width:760px){.mfm .calc-grid{grid-template-columns:1fr 1fr}.mfm .btn-row{flex-direction:row;align-items:center}.mfm .card{padding:2rem}.mfm .next .btn-cta{width:auto}}
+.mfm .ref-disc{display:block;font-size:.95rem;line-height:1.45;font-weight:600;margin:.2rem 0 .6rem}
+.mfm .disclaimer .ref-disc{color:#fff;font-size:.95rem;margin:.1rem 0 0}
+</style>
+<div class="mfm" id="mfm-calc"><header class="site-header"><div class="container">
+    <a href="#top" class="wordmark ph" aria-label="Mortgage Free Movement"><span class="wm-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></span><span class="wm-txt"><b>Mortgage Free</b><span class="wm-accent">Movement</span></span></a>
+    <span class="header-note">Free loan calculator</span>
+  </div>
+</header>
+<main id="top">
+<section class="calc-hero">
+  <div class="container">
+    <span class="hero-chip"><span class="dot"></span>Free Tool &middot; Step 1 of The FLIP Method</span>
+    <h1>See What Your Loan Looks Like Today</h1>
+    <p class="sub">Four numbers from your statement. Your own numbers back.</p>
+    <p class="body">This free calculator shows how much of your mortgage payment goes to interest right now, and how much interest is left on your current schedule. It takes about 2 minutes.</p>
+
+    <div class="card" id="gate">
+      <h2>Unlock your free calculator</h2>
+      <p class="hint">Enter your first name and email and the calculator opens right here.</p>
+      <div id="gate-form"><form class="mfm-form" data-form="calculator" data-consent="optional" novalidate><div class="mfm-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div><label class="mfm-field">First Name <span class="req">*</span><input type="text" name="first_name" autocomplete="given-name" placeholder="Enter your first name" required></label><label class="mfm-field">Email <span class="req">*</span><span class="email-wrap"><input type="email" name="email" autocomplete="email" placeholder="your@email.com" required></span></label><label class="mfm-consent"><input type="checkbox" name="consent"><span>By checking this box, I agree to receive emails from Mortgage Free Movement, including the calculator and related educational content. No text messages will be sent. You can unsubscribe at any time.</span></label><p class="mfm-form-error" role="alert" hidden></p><button type="submit">Unlock the calculator</button><p class="mfm-form-links"><a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a> | <a href="/terms.html" target="_blank" rel="noopener">Terms of Service</a></p></form></div>
+      <p class="privacy">We respect your privacy. Education only. No loan offers. Mortgage Free Movement is not a lender, broker or bank.</p>
+    </div>
+
+    <div class="card" id="calc-wrap">
+      <h2>Your loan, as it stands today</h2>
+      <p class="hint">Find these on your most recent mortgage statement. Use the principal and interest part of your payment, not taxes or insurance.</p>
+      <form id="calc-form" novalidate autocomplete="off">
+        <div class="calc-grid">
+          <div class="fld"><label for="f-bal">Current loan balance</label><div class="inp pre"><span class="u l">$</span><input id="f-bal" inputmode="decimal" placeholder="300,000"></div></div>
+          <div class="fld"><label for="f-rate">Interest rate</label><div class="inp suf"><input id="f-rate" inputmode="decimal" placeholder="6.5"><span class="u r">%</span></div></div>
+          <div class="fld"><label for="f-pay">Monthly payment (principal and interest)</label><div class="inp pre"><span class="u l">$</span><input id="f-pay" inputmode="decimal" placeholder="2,150"></div><span class="help">Leave out taxes, insurance and escrow.</span></div>
+          <div class="fld"><label for="f-yrs">Years left on the loan</label><div class="inp suf"><input id="f-yrs" inputmode="decimal" placeholder="27"><span class="u r">yrs</span></div></div>
+        </div>
+        <div class="opt-box">
+          <h3>Optional: add two more numbers</h3>
+          <p>These let us estimate how much of what you have paid so far went to interest.</p>
+          <div class="calc-grid">
+            <div class="fld"><label for="f-orig">Original loan amount</label><div class="inp pre"><span class="u l">$</span><input id="f-orig" inputmode="decimal" placeholder="320,000"></div></div>
+            <div class="fld"><label for="f-ago">Years since the loan started</label><div class="inp suf"><input id="f-ago" inputmode="decimal" placeholder="3"><span class="u r">yrs</span></div></div>
+          </div>
+        </div>
+        <div class="err" id="err" role="alert"></div>
+        <div class="btn-row">
+          <button type="submit" class="btn-cta" id="go">Show my numbers</button>
+          <button type="button" class="btn-ghost" id="reset">Clear and start over</button>
+        </div>
+      </form>
+
+      <div id="results" aria-live="polite">
+        <div class="res-card">
+          <div class="res-lbl">This month's interest</div>
+          <div class="res-big" id="o-int">$0</div>
+          <div class="res-txt" id="o-share"></div>
+          <div class="bar" id="o-bar" role="img" aria-label="Interest and principal split of this month's payment"><div class="bi" id="b-i"></div><div class="bp" id="b-p"></div></div>
+          <div class="legend"><div><span class="k" style="background:var(--ember)"></span>Interest<b id="l-i"></b></div><div class="r"><span class="k" style="background:var(--teal)"></span>Principal<b id="l-p"></b></div></div>
+          <div class="soft" id="o-soft1" style="display:none"></div>
+        </div>
+        <div class="res-card" id="card-left">
+          <div class="res-lbl">Estimated interest left on your current schedule</div>
+          <div class="res-big" id="o-left">$0</div>
+          <div class="res-txt" id="o-left-txt"></div>
+        </div>
+        <div class="res-card" id="card-sofar" style="display:none">
+          <div class="res-lbl">Share of your payments so far that went to interest</div>
+          <div class="res-big" id="o-sofar">0%</div>
+          <div class="res-txt" id="o-sofar-txt"></div>
+        </div>
+
+        <div class="next">
+          <h3>Bring these numbers to your free call</h3>
+          <p>Walk through your own numbers with a discovery specialist from our preferred partner, Replace Your University, and ask your questions. It is an education and coaching conversation about your situation, not a loan offer. The button opens their booking page in a new tab.</p>
+          <p class="ref-disc" style="color:var(--navy-deep)">Full disclosure: I may receive a referral fee if you work with Replace Your University, a preferred partner of mine.</p>
+<a class="btn-cta" id="cta-book" href="https://rym.replaceyouruniversity.com/learn-the-rym-strategy?linkId=lp_345806&amp;sourceId=larry-beacham&amp;tenantId=ryupartners" target="_blank" rel="noopener">Book your free call</a><br>
+          <a class="alt" id="cta-ebook-alt" href="/">Or get The FLIP Method ebook, $4.99</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="note-sec"><div class="container"><p><strong>These are estimates.</strong> Your statement and lender have the exact figures. Mortgage Free Movement offers education and coaching, not lending, and does not give financial, legal or tax advice.</p></div></section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="top">
+      <div class="logos"><a href="#top" class="wordmark ph" aria-label="Mortgage Free Movement"><span class="wm-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></span><span class="wm-txt"><b>Mortgage Free</b><span class="wm-accent">Movement</span></span></a></div>
+      <nav aria-label="Footer">
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms</a>
+      </nav>
+    </div>
+    <div class="disclaimer">
+      <p><strong>These are estimates.</strong> Your statement and lender have the exact figures. Mortgage Free Movement offers education and coaching, not lending, and does not give financial, legal or tax advice.</p>
+<p>Free calls are with the team at our preferred partner, Replace Your University, an education and coaching company that is not a lender, broker or bank.</p>
+    </div>
+    <p class="copy">&copy; 2026 Mortgage Free Movement. All Rights Reserved.</p>
+    <p class="copy">Mortgage Free Movement, 15985 Preserve Marketplace #1111, Odessa, FL 33556</p>
+  </div>
+</footer>
+</div>
+<script>
+(function(){
+  var root=document.getElementById('mfm-calc');
+  var KEY='mfmCalcOk';
+  function unlock(){root.classList.add('unlocked');try{localStorage.setItem(KEY,'1')}catch(e){}}
+  var q=''; try{q=location.search}catch(e){}
+  var params=null; try{params=new URLSearchParams(q)}catch(e){}
+  var rawPartner=params?(params.get('partner')||params.get('ref')||'').trim():'';
+  var partner=/^[a-zA-Z0-9_-]{1,80}$/.test(rawPartner)?rawPartner:'';
+  if(partner){
+    var cta=document.getElementById('cta-book');
+    if(cta){
+      cta.href='https://rym.replaceyouruniversity.com/learn-the-rym-strategy?linkId=lp_345806&sourceId='+encodeURIComponent(partner)+'&tenantId=ryupartners';
+    }
+    var alt=document.getElementById('cta-ebook-alt');
+    if(alt) alt.style.display='none';
+    root.classList.add('unlocked');
+  } else {
+    var ok=/[?&]ready=1(&|$)/.test(q);
+    try{ if(localStorage.getItem(KEY)==='1') ok=true; }catch(e){}
+    if(ok) unlock();
+  }
+  // fallback: unlock if the embedded form reports a submission
+  window.addEventListener('message',function(ev){
+    try{
+      var d=ev.data; var s=typeof d==='string'?d:JSON.stringify(d||'');
+      if(/form[_-]?submitted|formSubmitted|submitted_form/i.test(s)) unlock();
+    }catch(e){}
+  });
+  function num(id){
+    var v=document.getElementById(id).value;
+    if(v==null) return NaN;
+    v=String(v).replace(/[$,%\s]/g,'').replace(/,/g,'');
+    if(v==='') return NaN;
+    return Number(v);
+  }
+  function has(id){return String(document.getElementById(id).value).trim()!==''}
+  function usd(n,c){return n.toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:c?2:0,maximumFractionDigits:c?2:0})}
+  function pct(n){return (Math.round(n*10)/10).toFixed(1)+'%'}
+  function show(id,on){document.getElementById(id).style.display=on?'':'none'}
+  function setTxt(id,t){document.getElementById(id).textContent=t}
+  function fail(msg){var e=document.getElementById('err');e.textContent=msg;e.style.display='block';document.getElementById('results').classList.remove('show')}
+  function calc(){
+    document.getElementById('err').style.display='none';
+    var bal=num('f-bal'),rate=num('f-rate'),pay=num('f-pay'),yrs=num('f-yrs');
+    if(!(bal>0)) return fail('Please enter your current loan balance, for example 300000.');
+    if(!(rate>0&&rate<30)) return fail('Please enter your interest rate as a percent, for example 6.5.');
+    if(!(pay>0)) return fail('Please enter your monthly principal and interest payment, for example 2150.');
+    if(!(yrs>0&&yrs<=50)) return fail('Please enter the years left on your loan, for example 27.');
+    var months=Math.round(yrs*12);
+    var intM=bal*(rate/100)/12;
+    var share=intM/pay*100;
+    setTxt('o-int',usd(intM,true));
+    var soft=document.getElementById('o-soft1');
+    if(intM<pay){
+      var prin=pay-intM;
+      setTxt('o-share','That is about '+pct(share)+' of your '+usd(pay,true)+' monthly payment.');
+      document.getElementById('b-i').style.width=(intM/pay*100)+'%';
+      document.getElementById('b-p').style.width=(prin/pay*100)+'%';
+      setTxt('l-i',usd(intM,true)+' ('+pct(share)+')');
+      setTxt('l-p',usd(prin,true)+' ('+pct(100-share)+')');
+      document.getElementById('o-bar').style.display='';
+      document.querySelector('#results .legend').style.display='';
+      show('o-soft1',false);
+    } else {
+      setTxt('o-share','Your payment is smaller than this month\'s interest.');
+      document.getElementById('o-bar').style.display='none';
+      document.querySelector('#results .legend').style.display='none';
+      soft.textContent='The numbers you entered show a payment that is not larger than a month of interest. That can happen if the payment you entered is not the principal and interest amount, or if a number has a typo. Check your statement and try again.';
+      show('o-soft1',true);
+    }
+    // interest left
+    var left=pay*months-bal;
+    if(intM<pay && left>0){
+      setTxt('o-left',usd(left,false));
+      setTxt('o-left-txt','Your payment of '+usd(pay,true)+' times '+months+' months left, minus your '+usd(bal,false)+' balance. A rough estimate of the interest still ahead if nothing changes.');
+    } else {
+      setTxt('o-left','Check your numbers');
+      setTxt('o-left-txt','With these numbers we cannot estimate the interest left in a way that makes sense. Please double check your payment and years left against your statement.');
+    }
+    // so far
+    var sf=document.getElementById('card-sofar'); sf.style.display='none';
+    if(has('f-orig')&&has('f-ago')){
+      var orig=num('f-orig'),ago=num('f-ago');
+      var mp=Math.round(ago*12);
+      var okSF=orig>0&&ago>0&&mp>0;
+      var paid=pay*mp, prinPaid=orig-bal, intPaid=paid-prinPaid;
+      if(okSF&&prinPaid>=0&&intPaid>=0&&intPaid<=paid){
+        setTxt('o-sofar',pct(intPaid/paid*100));
+        setTxt('o-sofar-txt','About '+usd(intPaid,false)+' of the roughly '+usd(paid,false)+' paid over '+mp+' months, based on your payment and how much your balance has come down.');
+      } else {
+        setTxt('o-sofar','Check your numbers');
+        setTxt('o-sofar-txt','The original amount, years since the loan started and your payment do not line up well enough to estimate this. If you refinanced, or your payment changed, this one will not be reliable.');
+      }
+      sf.style.display='';
+    }
+    var res=document.getElementById('results'); res.classList.add('show');
+    try{res.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}
+  }
+  document.getElementById('calc-form').addEventListener('submit',function(e){e.preventDefault();calc()});
+  document.getElementById('reset').addEventListener('click',function(){
+    ['f-bal','f-rate','f-pay','f-yrs','f-orig','f-ago'].forEach(function(i){document.getElementById(i).value=''});
+    document.getElementById('err').style.display='none';document.getElementById('results').classList.remove('show');
+  });
+  window.__mfmCalc=calc;
+})();
+</script>
+
+<script src="/assets/site-config.js"></script>
+<script src="/assets/mfm-media.js"></script>
+<style>
+.mfm .ghl-form-slot.has-native-form{min-height:0;padding-bottom:.25rem}
+.mfm #gate-form{min-height:0}
+</style>
+<link rel="stylesheet" href="/assets/mfm-forms.css">
+<script src="/assets/mfm-forms.js"></script>
+
+</body>
+</html>
