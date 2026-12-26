@@ -3,140 +3,315 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The FLIP Method Companion Video Course | Mortgage Free Movement</title>
+<meta name="description" content="Upgrade your copy of The FLIP Method with all 11 HD Video Lessons, 11 Action Worksheets, and the Bonus 42-Minute Uncut Masterclass for $37 one-time.">
+<meta property="og:title" content="The FLIP Method Companion Video Course | Mortgage Free Movement">
+<meta property="og:description" content="Upgrade your copy of The FLIP Method with all 11 HD Video Lessons, 11 Action Worksheets, and the Bonus 42-Minute Uncut Masterclass for $37 one-time.">
+<meta property="og:image" content="https://mortgagefreemovement.com/assets/images/mfm-flip-share-og-1200x630.jpg">
+<meta property="og:url" content="https://mortgagefreemovement.com/upsell/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The FLIP Method Companion Video Course | Mortgage Free Movement">
+<meta name="twitter:description" content="Upgrade your copy of The FLIP Method with all 11 HD Video Lessons, 11 Action Worksheets, and the Bonus 42-Minute Uncut Masterclass for $37 one-time.">
+<meta name="twitter:image" content="https://mortgagefreemovement.com/assets/images/mfm-flip-share-og-1200x630.jpg">
 <link rel="icon" href="/assets/images/mfm-flip-favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/mfm-brand.css">
 <style>
-:root{--navy:#12233d;--gold:#c49a2c;--ink:#1a2332;--muted:#55627a;--bg:#f7f5ef;--line:#e3ddcf}
-*{box-sizing:border-box}body{margin:0;font-family:"Public Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
-h1,h2{font-family:Oswald,sans-serif;color:var(--navy);line-height:1.15}
-.wrap{max-width:760px;margin:0 auto;padding:0 20px}
-header{background:var(--navy);color:#fff;padding:14px 0}.brand{font-family:Oswald,sans-serif;letter-spacing:.04em;text-transform:uppercase}.brand span{color:var(--gold)}
-main{padding:48px 0 64px}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:30px;box-shadow:0 10px 30px rgba(18,35,61,.08)}
-label{display:block;font-weight:700;font-size:.92rem;margin:14px 0 6px}
-input[type=text],input[type=email]{width:100%;padding:12px;border:1px solid #c9c2ae;border-radius:8px;font-size:1rem;font-family:inherit}
-.btn{display:inline-block;background:var(--gold);color:#171106;font-weight:800;padding:14px 26px;border-radius:8px;text-decoration:none;border:0;cursor:pointer;font-size:1rem;font-family:inherit}
-.btn.secondary{background:#fff;color:var(--navy);border:2px solid var(--navy)}
-.btn:disabled{opacity:.7;cursor:wait}
-.small{font-size:.9rem;color:var(--muted)}
-.status{display:none;margin-top:14px;padding:12px;border-radius:8px}
-.status[data-kind=error]{background:#fbe7e7;border:1px solid #dfa3a3}
-.status[data-kind=info]{background:#eef2f9;border:1px solid #b9c8e2}
-.status[data-kind=success]{background:#e7f4e4;border:1px solid #9cc795}
-.highlights{margin:16px 0;padding-left:20px}
-.highlights li{margin:6px 0}
-footer{background:var(--navy);color:#c8d4e8;padding:32px 0;font-size:.92rem}footer a{color:#e8eef8}
-audio{width:100%;margin:6px 0 14px}
-.ebook-cover{display:block;width:min(260px,72vw);height:auto;margin:16px 0}
+.upsell-h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(22px, 2.5vw, 33px);
+  font-weight: 800;
+  line-height: 1.15;
+  color: #FFFFFF;
+  margin-bottom: 10px;
+}
+.decline-link {
+  display: block;
+  text-align: center;
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--slate-500);
+  background: none;
+  border: none;
+  width: 100%;
+  cursor: pointer;
+  text-decoration: underline;
+  font-family: var(--font-sans);
+}
+.decline-link:hover { color: var(--slate-800); }
+.lesson-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.lesson-card {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+}
+.lesson-num {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--slate-900);
+  color: var(--copper-400);
+  font-weight: 800;
+  font-size: 12.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+@media (max-width: 820px) {
+  .lesson-grid { grid-template-columns: 1fr; }
+}
+.mobile-upsell-cta { display: none; margin-top: 12px; }
+@media (max-width: 900px) { .mobile-upsell-cta { display: block; } .emerald-strip .step-bar { display: none; } }
 </style>
-<title>The FLIP Method Companion Course | Mortgage Free Movement</title>
 </head>
 <body>
-<header><div class="wrap"><div class="brand">Mortgage Free <span>Movement</span></div></div></header>
-<main><div class="wrap">
 
-<!-- Post-checkout upsell card (shown only when ?session_id= is present) -->
-<div class="card" id="post-checkout-card" style="display:none">
-<h1>Your book order is confirmed</h1>
-<p>Your copy of <em>The FLIP Method - eBook</em> is being delivered to your email with your private download page. Before you go, one optional add-on:</p>
-<img class="ebook-cover" src="/assets/flip-method-cover.svg" alt="The FLIP Method book cover by Larry Beacham" width="640" height="874">
-<h2>The FLIP Method - Companion Course ($37.00)</h2>
-<p>Go deeper with the lessons and worksheets that walk alongside the book, delivered on the same private access page.</p>
-<p class="small">If you add the course, <strong>$37.00 will be charged to the same card you just used</strong>, with no need to re-enter it. This is optional, one-time, and educational only; no payoff or savings result is guaranteed.</p>
-<p><button class="btn" id="accept" style="width:100%">Yes, Add The FLIP Method - Companion Course for $37.00</button></p>
-<p><button class="btn secondary" id="decline" style="width:100%">No thanks, take me to my book</button></p>
-<div class="status" id="status" role="status"></div>
+<div class="emerald-strip" id="confirmed-strip" style="display:none;">
+  <div class="wrap emerald-strip-inner">
+    <div>&#10003; <strong>Order Confirmed!</strong> Your copy of <em>The FLIP Method</em> eBook is locked in. Wait: see your one-time video course upgrade below.</div>
+    <div class="step-bar">
+      <span class="step-pill done" style="background:rgba(255,255,255,0.2);color:#FFFFFF;">&#10003; 1. Book Ordered</span>
+      <span class="step-pill active" style="background:#FFFFFF;color:#065F46;">2. Course Upgrade</span>
+      <span class="step-pill" style="background:rgba(255,255,255,0.12);color:#D1FAE5;">3. Member Hub</span>
+    </div>
+  </div>
 </div>
 
-<!-- Direct book-scanner offer card (shown when no ?session_id= is present) -->
-<div class="card" id="direct-offer-card">
-<h1>Go Deeper With The FLIP Method Companion Course</h1>
-<p>Short video lessons and one-page worksheets that follow <em>The FLIP Method</em> book in order, with the numbers walked through on screen.</p>
-<img class="ebook-cover" src="/assets/flip-method-cover.svg" alt="The FLIP Method book cover by Larry Beacham" width="640" height="874">
-<h2>The FLIP Method - Companion Course ($37.00 one-time)</h2>
-<ul class="highlights">
-<li>11 short video lessons that follow the book chapter by chapter</li>
-<li>Downloadable one-page worksheets for each lesson</li>
-<li>Instant access on your private viewing page, plus your access link emailed right away</li>
-</ul>
-<form id="direct-form" novalidate>
-<label for="direct-first">First name</label>
-<input type="text" id="direct-first" name="first_name" autocomplete="given-name" required placeholder="Your first name">
-<label for="direct-email">Email address</label>
-<input type="email" id="direct-email" name="email" autocomplete="email" required placeholder="you@example.com">
-<p style="margin-top:18px"><button type="submit" class="btn" id="direct-buy" style="width:100%">Get Instant Access for $37.00</button></p>
-<p class="small">Secure one-time checkout by Stripe. If you already bought the book with this email, the course unlocks right on your same private access page. Education only; no payoff or savings result is guaranteed.</p>
-</form>
-<div class="status" id="direct-status" role="status"></div>
-</div>
+<header class="site-header" id="direct-header">
+  <div class="wrap site-header-inner">
+    <a class="brand-mark" href="/"><span class="brand-dot"></span>Mortgage Free Movement</a>
+    <a class="header-cta" href="#offer-card">Get Video Course ($37)</a>
+  </div>
+</header>
 
-</div></main>
-<footer><div class="wrap">
-<p><strong>Mortgage Free Movement</strong> · Beacham Enterprises<br>15985 Preserve Marketplace Blvd, Odessa, FL 33556<br><a href="mailto:hello@mortgagefreemovement.com">hello@mortgagefreemovement.com</a></p>
-<p><a href="/">Home</a> · <a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Service</a></p>
-<p class="small" style="color:#93a7c4">Education only. Not a lender, broker, bank, debt-relief company, or credit-repair service. No payoff, savings, or income result is guaranteed.</p>
-</div></footer>
-<script src="/assets/config.js"><\/script>
+<section class="hero-dark">
+  <div class="wrap">
+    <div class="hero-grid" style="align-items:center;">
+      <div>
+        <div class="eyebrow eyebrow-emerald" id="hero-eyebrow">11 HD Video Lessons + 11 Worksheets + 42-Min Masterclass</div>
+        <h1 class="upsell-h1">Watch Every Step of <em>The FLIP Method</em> Come Alive on Screen</h1>
+        <p style="font-size:14.5px;color:#CBD5E1;margin:0 0 14px;">
+          Reading the book gives you the blueprint. Watching the chapter-by-chapter video walkthroughs and filling out the one-page worksheets makes running your own numbers fast and effortless.
+        </p>
+        <div class="video-frame">
+          <video id="upsell-course-video" controls playsinline preload="none" poster="/assets/videos/mfm-upsell-course-poster.jpg" data-video-src="/assets/videos/mfm-upsell-course.mp4"></video>
+        </div>
+        <div class="mobile-upsell-cta">
+          <button type="button" class="btn-copper" id="mobile-accept" style="display:none;">Yes! Add the Video Course for $37.00 &rarr;</button>
+          <a class="btn-copper" id="mobile-direct-cta" href="#offer-card">Get Instant Course Access for $37.00 &rarr;</a>
+        </div>
+      </div>
+
+      <div id="offer-card">
+        <!-- MODE A: POST-CHECKOUT ONE-CLICK UPSELL (?session_id=...) -->
+        <div class="card-elevated" id="post-checkout-card" style="display:none;border-top:5px solid var(--copper-500);">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <span style="font-size:11px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:var(--copper-600);">One-Time New Buyer Upgrade</span>
+            <span style="font-size:12px;font-weight:800;color:#065F46;background:#ECFDF5;padding:4px 10px;border-radius:999px;">$37 One-Time</span>
+          </div>
+          <h2 class="serif" style="font-size:22px;margin-bottom:8px;">Add <em>The FLIP Method</em> Companion Video Course</h2>
+          <ul class="check-list" style="margin:12px 0 16px;font-size:13.5px;">
+            <li><span class="check-icon">&#10003;</span><span><strong>All 11 HD Video Lessons</strong> (41.5 minutes, chapter-by-chapter visual walkthrough)</span></li>
+            <li><span class="check-icon">&#10003;</span><span><strong>11 One-Page Action Worksheets</strong> (printable PDFs to map your own loan numbers)</span></li>
+            <li><span class="check-icon">&#10003;</span><span><strong>BONUS: Full 42-Minute Uncut Masterclass</strong> (complete end-to-end training)</span></li>
+            <li><span class="check-icon">&#10003;</span><span><strong>Direct Strategy Call Link</strong> with Replace Your University (our preferred coaching partner)</span></li>
+          </ul>
+          <button type="button" class="btn-copper" id="accept">Yes! Add the Video Course for $37.00 &rarr;</button>
+          <p style="font-size:11.5px;color:var(--slate-500);text-align:center;margin:8px 0 0;">One-click add using the card from your book order. No need to re-enter payment details.</p>
+          <div class="status-box" id="status" role="status"></div>
+          <button type="button" class="decline-link" id="decline">No thanks, take me straight to my book downloads</button>
+        </div>
+
+        <!-- MODE B: DIRECT QR-CODE / STANDALONE COURSE CHECKOUT -->
+        <div class="card-elevated" id="direct-offer-card" style="border-top:5px solid var(--copper-500);">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <span style="font-size:11px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:var(--copper-600);">Instant Video Course Access</span>
+            <span style="font-size:12px;font-weight:800;color:#065F46;background:#ECFDF5;padding:4px 10px;border-radius:999px;">$37 One-Time</span>
+          </div>
+          <h2 class="serif" style="font-size:22px;margin-bottom:8px;">The FLIP Method Companion Video Course</h2>
+          <ul class="check-list" style="margin:10px 0 14px;font-size:13px;">
+            <li><span class="check-icon">&#10003;</span><span><strong>11 HD Video Lessons</strong> following the book chapter by chapter</span></li>
+            <li><span class="check-icon">&#10003;</span><span><strong>11 Printable One-Page Action Worksheets</strong> + <strong>Bonus 42-Min Uncut Masterclass</strong></span></li>
+          </ul>
+          <form id="direct-form" novalidate>
+            <div class="field-group">
+              <label class="field-label" for="direct-first">First Name</label>
+              <input class="field-input" type="text" id="direct-first" name="first_name" autocomplete="given-name" required placeholder="Your first name">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="direct-email">Email Address</label>
+              <input class="field-input" type="email" id="direct-email" name="email" autocomplete="email" required placeholder="you@example.com">
+            </div>
+            <button type="submit" class="btn-copper" id="direct-buy">Get Instant Course Access for $37.00 &rarr;</button>
+            <p style="font-size:11.5px;color:var(--slate-500);text-align:center;margin:8px 0 0;">Secure one-time Stripe checkout. Unlocks on your same private Member Hub if you already own the book.</p>
+          </form>
+          <div class="status-box" id="direct-status" role="status"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FULL 11-LESSON CURRICULUM -->
+<section class="section section-alt">
+  <div class="wrap">
+    <div style="text-align:center;max-width:720px;margin:0 auto 30px;">
+      <div class="section-kicker">Inside the Companion Course</div>
+      <h2 class="section-title">All 11 HD Video Lessons + 11 Printable Worksheets</h2>
+      <p class="section-lead" style="margin:0 auto;">Every lesson pairs a focused HD walkthrough with a matching one-page PDF worksheet so you can apply the HELOC and FLIP Method math directly to your own mortgage.</p>
+    </div>
+
+    <div class="lesson-grid">
+      <div class="lesson-card"><div class="lesson-num">01</div><div><strong>Why So Many Homeowners Feel Stuck</strong><div style="font-size:13px;color:var(--slate-600);">Seeing why both high-rate and low-rate borrowers feel trapped in the same 30-year structure.</div></div></div>
+      <div class="lesson-card"><div class="lesson-num">02</div><div><strong>The Page Most People Skip</strong><div style="font-size:13px;color:var(--slate-600);">Walking through Page 5 of your Closing Disclosure to calculate your real Total Interest Percentage.</div></div></div>
+      <div class="lesson-card"><div class="lesson-num">03</div><div><strong>Two Mindsets That Keep People Stuck</strong><div style="font-size:13px;color:var(--slate-600);">Breaking free from the Mortgage Mindset and the Interest Rate Mindset.</div></div></div>
+      <div class="lesson-card"><div class="lesson-num">04</div><div><strong>The Usual Ways Out, and How Far They Go</strong><div style="font-size:13px;color:var(--slate-600);">Side-by-side look at extra payments, biweekly plans, refinancing, and lump sums.</div></div></div>
+      <div class="lesson-card"><div class="lesson-num">05</div><div><strong>The Tool Most Homeowners Never Hear Explained</strong><div style="font-size:13px;color:var(--slate-600);">How a properly structured HELOC calculates simple interest on your average daily balance.</div></div></div>
+      <div class="lesson-card"><div class="lesson-num">06</div><div><strong>Why Your Paycheck Timing Matters</strong><div style="font-size:13px;color:var(--slate-600);">Routing everyday household cash flow so your income cuts daily interest automatically.</div></div></div>
+      <div class="lesson-card"><div class="lesson-num">07</div><div><strong>The Skeptic's Question</strong><div style="font-size:13px;color:var(--slate-600);">The 4 straight reasons banks and traditional media rarely promote this approach.</div></div></div>
+      <div class="lesson-card"><div class="lesson-num">08</div><div><strong>Variable Rates and Freezes, Honestly</strong><div style="font-size:13px;color:var(--slate-600);">Real-world risk management, rate caps, and federal rules governing line freezes.</div></div></div>
+      <div class="lesson-card"><div class="lesson-num">09</div><div><strong>Your Top Questions, Answered</strong><div style="font-size:13px;color:var(--slate-600);">Clear answers to the most common homeowner and spouse questions.</div></div></div>
+      <div class="lesson-card"><div class="lesson-num">10</div><div><strong>Who This Fits, and Who It Doesn't</strong><div style="font-size:13px;color:var(--slate-600);">The exact cash-flow, equity, and discipline checklist before talking to any lender.</div></div></div>
+      <div class="lesson-card" style="grid-column:1 / -1;border-color:#F59E0B;background:#FFFBEB;"><div class="lesson-num" style="background:#C2410C;color:#FFFFFF;">11</div><div><strong>Your Next Steps + BONUS: Full 42-Minute Uncut Masterclass</strong><div style="font-size:13px;color:var(--slate-700);">How to compare lenders using your 11 Questions checklist, run your own numbers in the calculator, and optionally book a free strategy call with Replace Your University's team.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:flex-start;">
+      <div>
+        <div style="color:#FFFFFF;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;font-size:13px;margin-bottom:6px;">Mortgage Free Movement</div>
+        <div>Beacham Enterprises | 15985 Preserve Marketplace Blvd, Odessa, FL 33556</div>
+        <div style="margin-top:4px;"><a href="mailto:hello@mortgagefreemovement.com">hello@mortgagefreemovement.com</a></div>
+      </div>
+      <div style="display:flex;gap:18px;flex-wrap:wrap;font-weight:600;">
+        <a href="/">Home</a>
+        <a href="/calculator/">Payoff Calculator</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </div>
+    </div>
+    <div class="footer-disclaimer">
+      <strong>Educational Disclaimer:</strong> Mortgage Free Movement provides financial education and training only. We are not a lender, mortgage broker, bank, financial advisor, CPA, or attorney, and nothing on this website is financial, legal, or tax advice. All scenarios and numbers shown are illustrative educational examples only. No specific payoff timeline, interest savings, or financial outcome is guaranteed, as results depend on individual loan terms, income, expenses, and lender qualification.
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/config.js"></script>
 <script>
-(function(){
-var cfg=window.MFM_CONFIG||{};
-var sid=(new URLSearchParams(window.location.search).get('session_id')||'').trim();
-var postCard=document.getElementById('post-checkout-card');
-var directCard=document.getElementById('direct-offer-card');
+(function () {
+  var cfg = window.MFM_CONFIG || {};
+  var sid = (new URLSearchParams(window.location.search).get("session_id") || "").trim();
+  var postCard = document.getElementById("post-checkout-card");
+  var directCard = document.getElementById("direct-offer-card");
+  var strip = document.getElementById("confirmed-strip");
+  var directHeader = document.getElementById("direct-header");
+  var heroEyebrow = document.getElementById("hero-eyebrow");
 
-if(sid){
-  document.title='Order Confirmed | Mortgage Free Movement';
-  postCard.style.display='block';
-  directCard.style.display='none';
+  if (sid) {
+    document.title = "Order Confirmed | Add The FLIP Method Video Course";
+    strip.style.display = "block";
+    directHeader.style.display = "none";
+    postCard.style.display = "block";
+    directCard.style.display = "none";
+    if (heroEyebrow) heroEyebrow.textContent = "Step 2 of 2 | Special One-Click Upgrade for New Book Buyers";
 
-  var status=document.getElementById('status'),accept=document.getElementById('accept'),decline=document.getElementById('decline');
-  function setStatus(m,k){status.textContent=m;status.setAttribute('data-kind',k);status.style.display='block';}
-  function thanks(){window.location.href='/order-thank-you/?session_id='+encodeURIComponent(sid);}
-  decline.addEventListener('click',thanks);
-  accept.addEventListener('click',function(){
-    accept.disabled=true;decline.disabled=true;accept.textContent='Adding your course...';setStatus('Adding your course...','info');
-    fetch(cfg.SUPABASE_URL+'/functions/v1/upsell',{method:'POST',headers:{'Content-Type':'application/json',apikey:cfg.SUPABASE_ANON_KEY,Authorization:'Bearer '+cfg.SUPABASE_ANON_KEY},body:JSON.stringify({session_id:sid})})
-    .then(function(r){return r.json().catch(function(){return{};}).then(function(d){
-      if(d.url){window.location.href=d.url;return;}
-      if(d.redirect){window.location.href=d.redirect;return;}
-      throw new Error(d.error||'The course could not be added.');
-    });})
-    .catch(function(err){
-      accept.disabled=false;decline.disabled=false;accept.textContent='Yes, Add The FLIP Method - Companion Course for $37.00';
-      setStatus((err.message||'Something went wrong.')+' Your book order is unaffected. You can continue to your download below.','error');
+    var status = document.getElementById("status");
+    var accept = document.getElementById("accept");
+    var mobAccept = document.getElementById("mobile-accept");
+    var mobDirect = document.getElementById("mobile-direct-cta");
+    if (mobAccept) { mobAccept.style.display = "inline-flex"; mobAccept.addEventListener("click", function () { accept.click(); }); }
+    if (mobDirect) mobDirect.style.display = "none";
+    var decline = document.getElementById("decline");
+    function setStatus(m, k) { status.textContent = m; status.setAttribute("data-kind", k); status.style.display = "block"; }
+    function thanks() { window.location.href = "/order-thank-you/?session_id=" + encodeURIComponent(sid); }
+    decline.addEventListener("click", thanks);
+
+    accept.addEventListener("click", function () {
+      accept.disabled = true;
+      decline.disabled = true;
+      accept.textContent = "Adding your video course...";
+      setStatus("Processing your one-click course upgrade...", "info");
+      fetch(cfg.SUPABASE_URL + "/functions/v1/upsell", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          apikey: cfg.SUPABASE_ANON_KEY,
+          Authorization: "Bearer " + cfg.SUPABASE_ANON_KEY
+        },
+        body: JSON.stringify({ session_id: sid })
+      })
+        .then(function (r) {
+          return r.json().catch(function () { return {}; }).then(function (d) {
+            if (d.url) { window.location.href = d.url; return; }
+            if (d.redirect) { window.location.href = d.redirect; return; }
+            throw new Error(d.error || "The course could not be added.");
+          });
+        })
+        .catch(function (err) {
+          accept.disabled = false;
+          decline.disabled = false;
+          accept.textContent = "Yes! Add the Video Course for $37.00 \u2192";
+          setStatus((err.message || "Something went wrong.") + " Your book order is unaffected. You can continue to your downloads below.", "error");
+        });
     });
-  });
-} else {
-  postCard.style.display='none';
-  directCard.style.display='block';
+  } else {
+    strip.style.display = "none";
+    directHeader.style.display = "block";
+    postCard.style.display = "none";
+    directCard.style.display = "block";
 
-  var form=document.getElementById('direct-form');
-  var dStatus=document.getElementById('direct-status');
-  var dBtn=document.getElementById('direct-buy');
-  function setDStatus(m,k){dStatus.textContent=m;dStatus.setAttribute('data-kind',k);dStatus.style.display='block';}
-  form.addEventListener('submit',function(ev){
-    ev.preventDefault();
-    var first=(document.getElementById('direct-first').value||'').trim();
-    var email=(document.getElementById('direct-email').value||'').trim().toLowerCase();
-    if(!first) return setDStatus('Please enter your first name.','error');
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return setDStatus('Please enter a valid email address.','error');
-    dBtn.disabled=true;dBtn.textContent='Opening secure checkout...';setDStatus('Opening secure checkout...','info');
-    fetch(cfg.SUPABASE_URL+'/functions/v1/create-checkout',{
-      method:'POST',
-      headers:{'Content-Type':'application/json',apikey:cfg.SUPABASE_ANON_KEY,Authorization:'Bearer '+cfg.SUPABASE_ANON_KEY},
-      body:JSON.stringify({first_name:first,email:email,kind:'course'})
-    })
-    .then(function(r){return r.json().catch(function(){return{};}).then(function(d){
-      if(d.url){window.location.href=d.url;return;}
-      throw new Error(d.error||'Checkout could not start. Please try again.');
-    });})
-    .catch(function(err){
-      dBtn.disabled=false;dBtn.textContent='Get Instant Access for $37.00';
-      setDStatus(err.message||'Checkout could not start. Please try again.','error');
+    var form = document.getElementById("direct-form");
+    var dStatus = document.getElementById("direct-status");
+    var dBtn = document.getElementById("direct-buy");
+    function setDStatus(m, k) { dStatus.textContent = m; dStatus.setAttribute("data-kind", k); dStatus.style.display = "block"; }
+
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var first = (document.getElementById("direct-first").value || "").trim();
+      var email = (document.getElementById("direct-email").value || "").trim().toLowerCase();
+      if (!first) return setDStatus("Please enter your first name.", "error");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return setDStatus("Please enter a valid email address.", "error");
+      dBtn.disabled = true;
+      dBtn.textContent = "Opening secure checkout...";
+      setDStatus("Opening secure Stripe checkout...", "info");
+      fetch(cfg.SUPABASE_URL + "/functions/v1/create-checkout", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          apikey: cfg.SUPABASE_ANON_KEY,
+          Authorization: "Bearer " + cfg.SUPABASE_ANON_KEY
+        },
+        body: JSON.stringify({ first_name: first, email: email, kind: "course" })
+      })
+        .then(function (r) {
+          return r.json().catch(function () { return {}; }).then(function (d) {
+            if (d.url) { window.location.href = d.url; return; }
+            throw new Error(d.error || "Checkout could not start. Please try again.");
+          });
+        })
+        .catch(function (err) {
+          dBtn.disabled = false;
+          dBtn.textContent = "Get Instant Course Access for $37.00 \u2192";
+          setDStatus(err.message || "Checkout could not start. Please try again.", "error");
+        });
     });
-  });
-}
+  }
 })();
-<\/script>
+</script>
 </body>
 </html>

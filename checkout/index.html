@@ -3,77 +3,290 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secure Checkout | The FLIP Method | Mortgage Free Movement</title>
+<meta name="description" content="Complete your order for The FLIP Method eBook ($4.99) plus 2 free bonus guides, with optional $12 Complete Audiobook add-on.">
+<meta property="og:title" content="Secure Checkout | The FLIP Method | Mortgage Free Movement">
+<meta property="og:description" content="Complete your order for The FLIP Method eBook ($4.99) plus 2 free bonus guides, with optional $12 Complete Audiobook add-on.">
+<meta property="og:image" content="https://mortgagefreemovement.com/assets/images/mfm-flip-share-og-1200x630.jpg">
+<meta property="og:url" content="https://mortgagefreemovement.com/checkout/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Secure Checkout | The FLIP Method | Mortgage Free Movement">
+<meta name="twitter:description" content="Complete your order for The FLIP Method eBook ($4.99) plus 2 free bonus guides, with optional $12 Complete Audiobook add-on.">
+<meta name="twitter:image" content="https://mortgagefreemovement.com/assets/images/mfm-flip-share-og-1200x630.jpg">
+<link rel="icon" href="/assets/images/mfm-flip-favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/mfm-brand.css">
 <style>
-:root{--navy:#12233d;--gold:#c49a2c;--ink:#1a2332;--muted:#55627a;--bg:#f7f5ef;--line:#e3ddcf}
-*{box-sizing:border-box}body{margin:0;font-family:"Public Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
-h1,h2{font-family:Oswald,sans-serif;color:var(--navy);line-height:1.15}
-.wrap{max-width:760px;margin:0 auto;padding:0 20px}
-header{background:var(--navy);color:#fff;padding:14px 0}.brand{font-family:Oswald,sans-serif;letter-spacing:.04em;text-transform:uppercase}.brand span{color:var(--gold)}
-main{padding:48px 0 64px}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:30px;box-shadow:0 10px 30px rgba(18,35,61,.08)}
-label{display:block;font-weight:700;font-size:.92rem;margin:14px 0 6px}
-input[type=text],input[type=email]{width:100%;padding:12px;border:1px solid #c9c2ae;border-radius:8px;font-size:1rem;font-family:inherit}
-.btn{display:inline-block;background:var(--gold);color:#171106;font-weight:800;padding:14px 26px;border-radius:8px;text-decoration:none;border:0;cursor:pointer;font-size:1rem;font-family:inherit}
-.btn.secondary{background:#fff;color:var(--navy);border:2px solid var(--navy)}
-.small{font-size:.9rem;color:var(--muted)}
-.status{display:none;margin-top:14px;padding:12px;border-radius:8px}
-.status[data-kind=error]{background:#fbe7e7;border:1px solid #dfa3a3}
-.status[data-kind=info]{background:#eef2f9;border:1px solid #b9c8e2}
-.status[data-kind=success]{background:#e7f4e4;border:1px solid #9cc795}
-footer{background:var(--navy);color:#c8d4e8;padding:32px 0;font-size:.92rem}footer a{color:#e8eef8}
-audio{width:100%;margin:6px 0 14px}
-.ebook-cover{display:block;width:min(260px,72vw);height:auto;margin:16px 0}
+.checkout-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 26px;
+  align-items: start;
+}
+.bump-box {
+  background: #FFFBEB;
+  border: 2px dashed #D97706;
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin: 16px 0;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.bump-box.selected {
+  background: #FEF3C7;
+  border-style: solid;
+  border-color: #C2410C;
+}
+.bump-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+}
+.bump-header input {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: #C2410C;
+  flex-shrink: 0;
+}
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--slate-200);
+  font-size: 14px;
+}
+.summary-row:last-child { border-bottom: none; }
+.trust-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--slate-500);
+}
+@media (max-width: 860px) {
+  .checkout-grid { grid-template-columns: 1fr; gap: 16px; }
+  .step-bar { display: none; }
+  .hero-dark { padding: 12px 0 24px !important; }
+  .hero-dark h1 { font-size: 21px !important; margin-bottom: 4px !important; }
+  .hero-dark > .wrap > div:first-child { margin-bottom: 12px !important; }
+  .bump-box { padding: 11px 12px; margin: 11px 0; }
+  .bump-header img { width: 48px; height: 48px; }
+  .bump-header p { font-size: 11.5px !important; line-height: 1.35 !important; }
+  .field-input { padding: 9px 11px; font-size: 14px; }
+  .field-label { margin-bottom: 3px; font-size: 12px; }
+}
 </style>
-<title>Checkout — Mortgage Free Movement</title>
 </head>
 <body>
-<header><div class="wrap"><div class="brand">Mortgage Free <span>Movement</span></div></div></header>
-<main><div class="wrap">
 
-<div class="card">
-<h1>Get The FLIP Method - eBook</h1>
-<img class="ebook-cover" src="/assets/flip-method-cover.svg" alt="The FLIP Method book cover by Larry Beacham" width="640" height="874">
-<p>Instant PDF download by Larry Beacham, delivered to your email and your private download page right after checkout.</p>
-<form id="checkout-form" novalidate>
-<label for="first_name">First name</label>
-<input type="text" id="first_name" name="first_name" autocomplete="given-name" required>
-<label for="email">Email for delivery</label>
-<input type="email" id="email" name="email" autocomplete="email" required>
-<label style="display:flex;gap:10px;align-items:flex-start;font-weight:400">
-<input type="checkbox" id="audiobook" name="audiobook" style="margin-top:4px">
-<span><strong>Add The FLIP Method - Audiobook — $12.00.</strong> Listen chapter by chapter on your private access page, with downloads included.</span></label>
-<p style="font-size:1.1rem"><strong>Total today: <span id="total">$4.99</span></strong> <span class="small">(The FLIP Method - eBook $4.99<span id="audio-note"></span>)</span></p>
-<p><button class="btn" type="submit" id="pay-btn" style="width:100%">Continue to Secure Checkout</button></p>
-<div class="status" id="status" role="status"></div>
-<p class="small">Payment is processed securely by Stripe; we never see or store your card number. By ordering you agree to our <a href="/terms.html">Terms of Service</a> and <a href="/privacy.html">Privacy Policy</a>. This is an educational book — not a loan, refinance, or debt-relief service, and no payoff or savings result is guaranteed.</p>
-</form>
-</div>
+<header class="site-header">
+  <div class="wrap site-header-inner">
+    <a class="brand-mark" href="/"><span class="brand-dot"></span>Mortgage Free Movement</a>
+    <div class="step-bar">
+      <span class="step-pill done">&#10003; 1. Free Bundle</span>
+      <span class="step-pill active">2. Secure Checkout</span>
+      <span class="step-pill">3. Instant Access</span>
+    </div>
+  </div>
+</header>
+
+<section class="hero-dark" style="padding:20px 0 34px;">
+  <div class="wrap">
+    <div style="text-align:center;margin-bottom:20px;">
+      <h1 class="serif" style="font-size:clamp(24px,2.8vw,34px);margin-bottom:6px;">Complete Your Order for <em>The FLIP Method</em></h1>
+      <p style="font-size:14.5px;color:#CBD5E1;margin:0;">Instant digital delivery of your eBook + 2 Free Bonus Guides, secured by Stripe.</p>
+    </div>
+
+    <div class="checkout-grid">
+      <!-- LEFT: CUSTOMER FORM + AUDIOBOOK BUMP + CTA -->
+      <div class="card-elevated">
+        <h2 style="font-size:18px;margin-bottom:14px;">1. Where Should We Send Your Private Access Link?</h2>
+        <form id="checkout-form" novalidate>
+          <div class="grid-2" style="gap:12px;">
+            <div class="field-group" style="margin-bottom:0;">
+              <label class="field-label" for="first_name">First Name</label>
+              <input class="field-input" type="text" id="first_name" name="first_name" autocomplete="given-name" required placeholder="Your first name">
+            </div>
+            <div class="field-group" style="margin-bottom:0;">
+              <label class="field-label" for="email">Email Address</label>
+              <input class="field-input" type="email" id="email" name="email" autocomplete="email" required placeholder="you@example.com">
+            </div>
+          </div>
+
+          <!-- ORDER BUMP: $12 COMPLETE AUDIOBOOK -->
+          <div class="bump-box" id="bump-box">
+            <label class="bump-header" for="audiobook">
+              <input type="checkbox" id="audiobook" name="audiobook">
+              <img src="/assets/images/audiobook-cover.svg" alt="The FLIP Method Complete Audiobook" width="66" height="66" style="border-radius:10px;flex-shrink:0;box-shadow:0 4px 12px rgba(15,23,42,0.18);">
+              <div>
+                <div style="font-size:11px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:#C2410C;margin-bottom:2px;">One-Time Order Add-On | Save Time</div>
+                <div style="font-size:15px;font-weight:800;color:#0F172A;margin-bottom:4px;">Yes! Add <em>The FLIP Method</em> Complete Audiobook (+$12.00)</div>
+                <p style="font-size:12.5px;color:#475569;margin:0;line-height:1.45;">
+                  Listen anywhere in the car, at the gym, or on a walk. Full 2.5-hour unabridged edition (all 21 chapters) with instant browser streaming plus downloadable audio file.
+                </p>
+              </div>
+            </label>
+          </div>
+
+          <button type="submit" class="btn-copper" id="pay-btn">Continue to Secure Checkout ($4.99) &rarr;</button>
+          <div id="status" class="status-box" role="status"></div>
+
+          <div class="trust-strip">
+            <span>&#128274; 256-Bit SSL Encrypted</span>
+            <span>&#128179; Powered by Stripe</span>
+            <span>&#9889; Instant Digital Delivery</span>
+          </div>
+        </form>
+      </div>
+
+      <!-- RIGHT: ORDER SUMMARY -->
+      <div class="card-elevated">
+        <div style="display:flex;gap:14px;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--slate-200);margin-bottom:12px;">
+          <img src="/assets/flip-method-cover.svg" alt="The FLIP Method eBook" width="64" height="87" style="border-radius:6px;box-shadow:0 6px 16px rgba(15,23,42,0.16);flex-shrink:0;">
+          <div>
+            <div style="font-size:11px;font-weight:800;color:var(--copper-600);text-transform:uppercase;letter-spacing:0.1em;">Order Summary</div>
+            <div class="serif" style="font-size:19px;font-weight:800;color:var(--slate-900);">The FLIP Method eBook</div>
+            <div style="font-size:12.5px;color:var(--slate-500);">Instant PDF + Private Member Hub</div>
+          </div>
+        </div>
+
+        <div class="summary-row">
+          <span><strong>The FLIP Method Complete eBook</strong> (PDF)</span>
+          <strong>$4.99</strong>
+        </div>
+        <div class="summary-row">
+          <span><strong>Bonus #1:</strong> 11 Questions Every Homeowner Must Ask a Lender</span>
+          <strong style="color:var(--emerald-600);">FREE</strong>
+        </div>
+        <div class="summary-row">
+          <span><strong>Bonus #2:</strong> Side-by-Side Mortgage Math Cheat Sheet</span>
+          <strong style="color:var(--emerald-600);">FREE</strong>
+        </div>
+        <div class="summary-row" id="audio-summary-row" style="display:none;color:#9A3412;">
+          <span><strong>The FLIP Method Complete Audiobook</strong> (21 Chapters)</span>
+          <strong>$12.00</strong>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;padding-top:14px;border-top:2px solid var(--slate-900);">
+          <span style="font-size:15px;font-weight:800;color:var(--slate-900);">Total Due Today</span>
+          <span class="serif" id="total" style="font-size:28px;font-weight:800;color:var(--slate-900);">$4.99</span>
+        </div>
+        <div id="audio-note" style="font-size:12px;color:var(--slate-500);text-align:right;margin-top:2px;">One-time payment. No subscription.</div>
+
+        <div style="margin-top:16px;background:var(--slate-50);border:1px solid var(--slate-200);border-radius:10px;padding:12px 14px;font-size:12px;color:var(--slate-600);line-height:1.5;">
+          <strong style="color:var(--slate-900);">What happens next?</strong><br>
+          You will complete payment on Stripe's secure checkout page and receive instant access to your Member Hub, plus an email copy of your private link.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:flex-start;">
+      <div>
+        <div style="color:#FFFFFF;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;font-size:13px;margin-bottom:6px;">Mortgage Free Movement</div>
+        <div>Beacham Enterprises | 15985 Preserve Marketplace Blvd, Odessa, FL 33556</div>
+        <div style="margin-top:4px;"><a href="mailto:hello@mortgagefreemovement.com">hello@mortgagefreemovement.com</a></div>
+      </div>
+      <div style="display:flex;gap:18px;flex-wrap:wrap;font-weight:600;">
+        <a href="/">Home</a>
+        <a href="/calculator/">Payoff Calculator</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </div>
+    </div>
+    <div class="footer-disclaimer">
+      <strong>Educational Disclaimer:</strong> Mortgage Free Movement provides financial education and training only. We are not a lender, mortgage broker, bank, financial advisor, CPA, or attorney, and nothing on this website is financial, legal, or tax advice. All scenarios and numbers shown are illustrative educational examples only. No specific payoff timeline, interest savings, or financial outcome is guaranteed, as results depend on individual loan terms, income, expenses, and lender qualification.
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/config.js"></script>
 <script>
-(function(){
-var cfg=window.MFM_CONFIG||{};
-var form=document.getElementById('checkout-form'),status=document.getElementById('status'),btn=document.getElementById('pay-btn');
-var audio=document.getElementById('audiobook'),total=document.getElementById('total'),note=document.getElementById('audio-note');
-audio.addEventListener('change',function(){total.textContent=audio.checked?'$16.99':'$4.99';note.textContent=audio.checked?' + The FLIP Method - Audiobook $12.00':'';});
-function setStatus(m,k){status.textContent=m;status.setAttribute('data-kind',k);status.style.display='block';}
-form.addEventListener('submit',function(e){e.preventDefault();
-var first=form.first_name.value.trim(),email=form.email.value.trim().toLowerCase();
-if(!first)return setStatus('Please enter your first name.','error');
-if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))return setStatus("That email doesn't look quite right — please check it and try again.",'error');
-btn.disabled=true;btn.textContent='Opening secure checkout…';setStatus('Opening secure checkout…','info');
-fetch(cfg.SUPABASE_URL+'/functions/v1/create-checkout',{method:'POST',headers:{'Content-Type':'application/json',apikey:cfg.SUPABASE_ANON_KEY,Authorization:'Bearer '+cfg.SUPABASE_ANON_KEY},body:JSON.stringify({first_name:first,email:email,audiobook:audio.checked})})
-.then(function(r){return r.json().catch(function(){return{};}).then(function(d){if(!r.ok||!d.ok||!d.url)throw new Error(d.error||'Checkout could not start.');window.location.href=d.url;});})
-.catch(function(err){btn.disabled=false;btn.textContent='Continue to Secure Checkout';setStatus(err.message||'Checkout could not start. Please try again.','error');});
-});
+(function () {
+  var cfg = window.MFM_CONFIG || {};
+  var form = document.getElementById("checkout-form");
+  var status = document.getElementById("status");
+  var btn = document.getElementById("pay-btn");
+  var audio = document.getElementById("audiobook");
+  var bumpBox = document.getElementById("bump-box");
+  var total = document.getElementById("total");
+  var audioRow = document.getElementById("audio-summary-row");
+  var note = document.getElementById("audio-note");
+
+  // Pre-fill name and email from URL or sessionStorage
+  var q = new URLSearchParams(window.location.search);
+  var preName = (q.get("name") || "").trim();
+  var preEmail = (q.get("email") || "").trim();
+  try {
+    if (!preName) preName = sessionStorage.getItem("mfm_lead_name") || "";
+    if (!preEmail) preEmail = sessionStorage.getItem("mfm_lead_email") || "";
+  } catch (e) {}
+  if (preName) form.first_name.value = preName;
+  if (preEmail) form.email.value = preEmail;
+
+  function syncTotal() {
+    var price = audio.checked ? "$16.99" : "$4.99";
+    total.textContent = price;
+    btn.textContent = "Continue to Secure Checkout (" + price + ") \u2192";
+    audioRow.style.display = audio.checked ? "flex" : "none";
+    bumpBox.classList.toggle("selected", audio.checked);
+    note.textContent = audio.checked
+      ? "Includes eBook ($4.99) + Complete Audiobook ($12.00) + 2 Free Bonuses."
+      : "One-time payment. No subscription.";
+  }
+  audio.addEventListener("change", syncTotal);
+
+  function setStatus(m, k) {
+    status.textContent = m;
+    status.setAttribute("data-kind", k);
+    status.style.display = "block";
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var first = form.first_name.value.trim();
+    var email = form.email.value.trim().toLowerCase();
+    if (!first) return setStatus("Please enter your first name.", "error");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return setStatus("Please check your email address and try again.", "error");
+
+    btn.disabled = true;
+    btn.textContent = "Opening secure Stripe checkout...";
+    setStatus("Connecting to Stripe secure checkout...", "info");
+
+    fetch(cfg.SUPABASE_URL + "/functions/v1/create-checkout", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        apikey: cfg.SUPABASE_ANON_KEY,
+        Authorization: "Bearer " + cfg.SUPABASE_ANON_KEY
+      },
+      body: JSON.stringify({ first_name: first, email: email, audiobook: audio.checked })
+    })
+      .then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (d) {
+          if (!r.ok || !d.ok || !d.url) throw new Error(d.error || "Checkout could not start.");
+          window.location.href = d.url;
+        });
+      })
+      .catch(function (err) {
+        btn.disabled = false;
+        btn.textContent = "Continue to Secure Checkout (" + (audio.checked ? "$16.99" : "$4.99") + ") \u2192";
+        setStatus(err.message || "Checkout could not start. Please try again.", "error");
+      });
+  });
 })();
 </script>
-
-</div></main>
-<footer><div class="wrap">
-<p><strong>Mortgage Free Movement</strong> · Beacham Enterprises<br>15985 Preserve Marketplace Blvd, Odessa, FL 33556<br><a href="mailto:hello@mortgagefreemovement.com">hello@mortgagefreemovement.com</a></p>
-<p><a href="/">Home</a> · <a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Service</a></p>
-<p class="small" style="color:#93a7c4">Education only — not a lender, broker, bank, debt-relief company, or credit-repair service. No payoff, savings, or income result is guaranteed.</p>
-</div></footer>
-<script src="/assets/config.js"></script>
 </body>
 </html>
