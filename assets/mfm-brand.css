@@ -478,3 +478,43 @@ h1, h2, h3, h4 { margin: 0; color: var(--slate-900); line-height: 1.15; }
   .card, .card-elevated, .card-slate { padding: 18px 16px; }
   .btn-copper { font-size: 15px; padding: 13px 18px; }
 }
+
+/* Attention Flash Banner Animation (3x pulse on load, respects reduced motion) */
+@keyframes mfmBannerFlash {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.0), inset 0 0 0 0 rgba(245, 158, 11, 0.0);
+    border-bottom-color: #F59E0B;
+  }
+  50% {
+    box-shadow: 0 6px 28px rgba(245, 158, 11, 0.55), inset 0 0 24px rgba(252, 211, 77, 0.25);
+    border-bottom-color: #FDE68A;
+  }
+}
+@keyframes mfmPillFlash {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+  50% { transform: scale(1.035); box-shadow: 0 0 20px rgba(245, 158, 11, 0.75); }
+}
+.flash-banner {
+  background: linear-gradient(95deg, #064E3B 0%, #059669 52%, #047857 100%);
+  color: #FFFFFF;
+  border-bottom: 3px solid #F59E0B;
+  padding: 13px 0;
+  animation: mfmBannerFlash 0.95s ease-in-out 3;
+}
+.flash-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #F59E0B, #C2410C);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 999px;
+  animation: mfmPillFlash 0.95s ease-in-out 3;
+}
+@media (prefers-reduced-motion: reduce) {
+  .flash-banner, .flash-pill { animation: none !important; }
+}

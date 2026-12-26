@@ -79,84 +79,86 @@
 </head>
 <body>
 
-<div class="emerald-strip" id="confirmed-strip" style="display:none;">
-  <div class="wrap emerald-strip-inner">
-    <div>&#10003; <strong>Order Confirmed!</strong> Your copy of <em>The FLIP Method</em> eBook is locked in. Wait: see your one-time video course upgrade below.</div>
+<!-- CELEBRATORY CONGRATULATIONS + ORDER ON ITS WAY FLASHING BANNER -->
+<div class="flash-banner" id="confirmed-strip" role="region" aria-label="Order Confirmation">
+  <div class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+    <div style="flex:1;min-width:260px;">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:4px;">
+        <span class="flash-pill">&#127881; Congratulations! Order Confirmed</span>
+        <span style="font-size:15px;font-weight:800;color:#FFFFFF;">Your Copy of <em>The FLIP Method</em> Is On Its Way to Your Inbox!</span>
+      </div>
+      <div style="font-size:13.5px;color:#ECFDF5;line-height:1.4;">
+        Your private Member Hub email is being delivered right now. Before you head to your downloads, check out your <strong>Special New Buyer Bonus</strong> below.
+      </div>
+    </div>
     <div class="step-bar">
       <span class="step-pill done" style="background:rgba(255,255,255,0.2);color:#FFFFFF;">&#10003; 1. Book Ordered</span>
-      <span class="step-pill active" style="background:#FFFFFF;color:#065F46;">2. Course Upgrade</span>
+      <span class="step-pill active" style="background:#FFFFFF;color:#065F46;">2. New Buyer Bonus</span>
       <span class="step-pill" style="background:rgba(255,255,255,0.12);color:#D1FAE5;">3. Member Hub</span>
     </div>
   </div>
 </div>
 
-<header class="site-header" id="direct-header">
-  <div class="wrap site-header-inner">
-    <a class="brand-mark" href="/"><span class="brand-dot"></span>Mortgage Free Movement</a>
-    <a class="header-cta" href="#offer-card">Get Video Course ($37)</a>
-  </div>
-</header>
-
-<section class="hero-dark">
+<section class="hero-dark" style="padding:20px 0 30px;">
   <div class="wrap">
     <div class="hero-grid" style="align-items:center;">
       <div>
-        <div class="eyebrow eyebrow-emerald" id="hero-eyebrow">11 HD Video Lessons + 11 Worksheets + 42-Min Masterclass</div>
-        <h1 class="upsell-h1">Watch Every Step of <em>The FLIP Method</em> Come Alive on Screen</h1>
-        <p style="font-size:14.5px;color:#CBD5E1;margin:0 0 14px;">
-          Reading the book gives you the blueprint. Watching the chapter-by-chapter video walkthroughs and filling out the one-page worksheets makes running your own numbers fast and effortless.
+        <div class="eyebrow" id="hero-eyebrow" style="background:rgba(217,119,6,0.22);border-color:#F59E0B;color:#FEF3C7;">Special New Buyer Bonus | Exclusive Reader Reward</div>
+        <h1 class="upsell-h1">Your Exclusive New Buyer Bonus: Watch Every Step of <em>The FLIP Method</em> Come Alive on Screen</h1>
+        <p style="font-size:14px;color:#CBD5E1;margin:0 0 12px;">
+          Because you just invested in <em>The FLIP Method</em>, you unlocked special bonus access to the complete 11-Lesson HD Video Course, all 11 printable action worksheets, and the 42-minute uncut masterclass.
         </p>
         <div class="video-frame">
           <video id="upsell-course-video" controls playsinline preload="none" poster="/assets/videos/mfm-upsell-course-poster.jpg" data-video-src="/assets/videos/mfm-upsell-course.mp4"></video>
         </div>
         <div class="mobile-upsell-cta">
-          <button type="button" class="btn-copper" id="mobile-accept" style="display:none;">Yes! Add the Video Course for $37.00 &rarr;</button>
-          <a class="btn-copper" id="mobile-direct-cta" href="#offer-card">Get Instant Course Access for $37.00 &rarr;</a>
+          <button type="button" class="btn-copper" id="mobile-accept" style="display:none;">Yes! Claim My New Buyer Bonus ($37.00) &rarr;</button>
+          <a class="btn-copper" id="mobile-direct-cta" href="#offer-card">Claim My Reader Bonus Access ($37.00) &rarr;</a>
         </div>
       </div>
 
       <div id="offer-card">
         <!-- MODE A: POST-CHECKOUT ONE-CLICK UPSELL (?session_id=...) -->
-        <div class="card-elevated" id="post-checkout-card" style="display:none;border-top:5px solid var(--copper-500);">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-            <span style="font-size:11px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:var(--copper-600);">One-Time New Buyer Upgrade</span>
-            <span style="font-size:12px;font-weight:800;color:#065F46;background:#ECFDF5;padding:4px 10px;border-radius:999px;">$37 One-Time</span>
+        <div class="card-elevated" id="post-checkout-card" style="display:none;border-top:5px solid var(--copper-500);padding:20px 22px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span style="font-size:11px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:var(--copper-600);">Special New Buyer Bonus</span>
+            <span style="font-size:12px;font-weight:800;color:#065F46;background:#ECFDF5;padding:4px 10px;border-radius:999px;">$37 Bonus Access</span>
           </div>
-          <h2 class="serif" style="font-size:22px;margin-bottom:8px;">Add <em>The FLIP Method</em> Companion Video Course</h2>
-          <ul class="check-list" style="margin:12px 0 16px;font-size:13.5px;">
+          <h2 class="serif" style="font-size:21px;margin-bottom:8px;">Unlock Your New Buyer Bonus: The FLIP Method Video Course</h2>
+          <ul class="check-list" style="margin:10px 0 14px;font-size:13px;gap:8px;">
             <li><span class="check-icon">&#10003;</span><span><strong>All 11 HD Video Lessons</strong> (41.5 minutes, chapter-by-chapter visual walkthrough)</span></li>
             <li><span class="check-icon">&#10003;</span><span><strong>11 One-Page Action Worksheets</strong> (printable PDFs to map your own loan numbers)</span></li>
             <li><span class="check-icon">&#10003;</span><span><strong>BONUS: Full 42-Minute Uncut Masterclass</strong> (complete end-to-end training)</span></li>
             <li><span class="check-icon">&#10003;</span><span><strong>Direct Strategy Call Link</strong> with Replace Your University (our preferred coaching partner)</span></li>
           </ul>
-          <button type="button" class="btn-copper" id="accept">Yes! Add the Video Course for $37.00 &rarr;</button>
-          <p style="font-size:11.5px;color:var(--slate-500);text-align:center;margin:8px 0 0;">One-click add using the card from your book order. No need to re-enter payment details.</p>
+          <button type="button" class="btn-copper" id="accept">Yes! Claim My New Buyer Bonus for $37.00 &rarr;</button>
+          <p style="font-size:11.5px;color:var(--slate-500);text-align:center;margin:7px 0 0;">One-click bonus add using the card from your book order. No need to re-enter payment details.</p>
           <div class="status-box" id="status" role="status"></div>
           <button type="button" class="decline-link" id="decline">No thanks, take me straight to my book downloads</button>
         </div>
 
-        <!-- MODE B: DIRECT QR-CODE / STANDALONE COURSE CHECKOUT -->
-        <div class="card-elevated" id="direct-offer-card" style="border-top:5px solid var(--copper-500);">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-            <span style="font-size:11px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:var(--copper-600);">Instant Video Course Access</span>
-            <span style="font-size:12px;font-weight:800;color:#065F46;background:#ECFDF5;padding:4px 10px;border-radius:999px;">$37 One-Time</span>
+        <!-- MODE B: DIRECT QR-CODE / STANDALONE READER BONUS CHECKOUT -->
+        <div class="card-elevated" id="direct-offer-card" style="border-top:5px solid var(--copper-500);padding:20px 22px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span style="font-size:11px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:var(--copper-600);">Special Reader Bonus Offer</span>
+            <span style="font-size:12px;font-weight:800;color:#065F46;background:#ECFDF5;padding:4px 10px;border-radius:999px;">$37 Bonus Access</span>
           </div>
-          <h2 class="serif" style="font-size:22px;margin-bottom:8px;">The FLIP Method Companion Video Course</h2>
-          <ul class="check-list" style="margin:10px 0 14px;font-size:13px;">
+          <h2 class="serif" style="font-size:21px;margin-bottom:8px;">Unlock Your Reader Bonus: The FLIP Method Video Course</h2>
+          <ul class="check-list" style="margin:8px 0 12px;font-size:13px;gap:7px;">
             <li><span class="check-icon">&#10003;</span><span><strong>11 HD Video Lessons</strong> following the book chapter by chapter</span></li>
-            <li><span class="check-icon">&#10003;</span><span><strong>11 Printable One-Page Action Worksheets</strong> + <strong>Bonus 42-Min Uncut Masterclass</strong></span></li>
+            <li><span class="check-icon">&#10003;</span><span><strong>11 Printable Action Worksheets</strong> + <strong>Bonus 42-Min Uncut Masterclass</strong></span></li>
           </ul>
           <form id="direct-form" novalidate>
-            <div class="field-group">
+            <div class="field-group" style="margin-bottom:9px;">
               <label class="field-label" for="direct-first">First Name</label>
-              <input class="field-input" type="text" id="direct-first" name="first_name" autocomplete="given-name" required placeholder="Your first name">
+              <input class="field-input" style="padding:10px 12px;" type="text" id="direct-first" name="first_name" autocomplete="given-name" required placeholder="Your first name">
             </div>
-            <div class="field-group">
+            <div class="field-group" style="margin-bottom:11px;">
               <label class="field-label" for="direct-email">Email Address</label>
-              <input class="field-input" type="email" id="direct-email" name="email" autocomplete="email" required placeholder="you@example.com">
+              <input class="field-input" style="padding:10px 12px;" type="email" id="direct-email" name="email" autocomplete="email" required placeholder="you@example.com">
             </div>
-            <button type="submit" class="btn-copper" id="direct-buy">Get Instant Course Access for $37.00 &rarr;</button>
-            <p style="font-size:11.5px;color:var(--slate-500);text-align:center;margin:8px 0 0;">Secure one-time Stripe checkout. Unlocks on your same private Member Hub if you already own the book.</p>
+            <button type="submit" class="btn-copper" id="direct-buy">Claim My Reader Bonus Access for $37.00 &rarr;</button>
+            <p style="font-size:11.5px;color:var(--slate-500);text-align:center;margin:7px 0 0;">Secure one-time Stripe checkout. Unlocks right on your same private Member Hub.</p>
           </form>
           <div class="status-box" id="direct-status" role="status"></div>
         </div>
@@ -218,17 +220,13 @@
   var sid = (new URLSearchParams(window.location.search).get("session_id") || "").trim();
   var postCard = document.getElementById("post-checkout-card");
   var directCard = document.getElementById("direct-offer-card");
-  var strip = document.getElementById("confirmed-strip");
-  var directHeader = document.getElementById("direct-header");
   var heroEyebrow = document.getElementById("hero-eyebrow");
 
   if (sid) {
     document.title = "Order Confirmed | Add The FLIP Method Video Course";
-    strip.style.display = "block";
-    directHeader.style.display = "none";
     postCard.style.display = "block";
     directCard.style.display = "none";
-    if (heroEyebrow) heroEyebrow.textContent = "Step 2 of 2 | Special One-Click Upgrade for New Book Buyers";
+    if (heroEyebrow) heroEyebrow.textContent = "Special New Buyer Bonus | Exclusive One-Click Reward";
 
     var status = document.getElementById("status");
     var accept = document.getElementById("accept");
@@ -270,8 +268,6 @@
         });
     });
   } else {
-    strip.style.display = "none";
-    directHeader.style.display = "block";
     postCard.style.display = "none";
     directCard.style.display = "block";
 

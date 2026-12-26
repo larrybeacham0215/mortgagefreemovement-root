@@ -20,27 +20,39 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/mfm-brand.css">
 <style>
+.hero-dark { padding: 14px 0 22px; }
+.hero-header {
+  text-align: center;
+  max-width: 960px;
+  margin: 0 auto 14px;
+}
 .hero-h1 {
   font-family: var(--font-serif);
-  font-size: clamp(23px, 2.75vw, 35px);
+  font-size: clamp(21px, 2.3vw, 31px);
   font-weight: 800;
   line-height: 1.13;
   letter-spacing: -0.015em;
   color: #FFFFFF;
-  margin-bottom: 10px;
+  margin-bottom: 6px;
 }
 .hero-sub {
-  font-size: clamp(14.5px, 1.35vw, 17px);
-  line-height: 1.48;
+  font-size: clamp(14px, 1.25vw, 16.5px);
+  line-height: 1.4;
   color: #FCD34D;
   font-weight: 600;
-  margin: 0 0 14px;
+  margin: 0;
+}
+.home-hero-grid {
+  display: grid;
+  grid-template-columns: 1.22fr 0.78fr;
+  gap: 24px;
+  align-items: start;
 }
 .hero-bundle-pills {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 14px;
+  margin-top: 12px;
 }
 .bundle-pill {
   font-size: 11.5px;
@@ -53,17 +65,22 @@
 }
 .optin-title {
   font-family: var(--font-serif);
-  font-size: 21px;
+  font-size: 19px;
   font-weight: 800;
   color: var(--slate-900);
-  margin-bottom: 5px;
+  margin-bottom: 4px;
 }
 .optin-sub {
-  font-size: 13px;
+  font-size: 12.5px;
   color: var(--slate-600);
-  margin: 0 0 14px;
-  line-height: 1.45;
+  margin: 0 0 10px;
+  line-height: 1.42;
 }
+.home-optin-card { padding: 18px 20px; }
+.home-optin-card .field-group { margin-bottom: 9px; }
+.home-optin-card .field-input { padding: 10px 12px; font-size: 14.5px; }
+.home-optin-card .consent-row { margin: 8px 0 11px; font-size: 11.5px; }
+.home-optin-card .btn-copper { padding: 13px 18px; font-size: 15px; }
 .split-bar-row { margin-bottom: 16px; }
 .split-bar-head {
   display: flex;
@@ -100,11 +117,12 @@
 }
 .mobile-cta-bar { display: none; }
 @media (max-width: 900px) {
-  .hero-grid { gap: 16px; }
-  .hero-h1 { font-size: 22px; line-height: 1.15; margin-bottom: 8px; }
-  .hero-sub { font-size: 14px; margin-bottom: 10px; }
+  .home-hero-grid { grid-template-columns: 1fr; gap: 16px; }
+  .hero-header { text-align: left; margin-bottom: 10px; }
+  .hero-h1 { font-size: 21px; line-height: 1.15; margin-bottom: 6px; }
+  .hero-sub { font-size: 13.5px; }
   .hero-bundle-pills { display: none; }
-  .hero-dark { padding: 14px 0 22px; }
+  .hero-dark { padding: 12px 0 22px; }
   .mobile-cta-bar { display: block; margin-top: 10px; }
   .optin-card-wrap { margin-top: 4px; }
 }
@@ -121,20 +139,22 @@
 
 <section class="hero-dark">
   <div class="wrap">
-    <div class="hero-grid">
+    <div class="hero-header">
+      <div class="eyebrow" style="margin-bottom:8px;">Free PDF Guide + Micro-Training Video</div>
+      <h1 class="hero-h1">What if paying off your mortgage within the next few years was possible without making extra payments or changing your lifestyle?</h1>
+      <p class="hero-sub">There's an 'off the menu' banking tool with different rules that can legally make that happen.</p>
+    </div>
+
+    <div class="home-hero-grid">
       <div>
-        <div class="eyebrow">Free PDF Guide + Micro-Training Video</div>
-        <h1 class="hero-h1">What if paying off your mortgage within the next few years was possible without making extra payments or changing your lifestyle?</h1>
-        <p class="hero-sub">There's an 'off the menu' banking tool with different rules that can legally make that happen.</p>
+        <div class="video-frame">
+          <video id="home-pitch-video" controls playsinline preload="none" poster="/assets/videos/mfm-home-pitch-poster.jpg" data-video-src="/assets/videos/mfm-home-pitch.mp4"></video>
+        </div>
 
         <div class="hero-bundle-pills">
           <span class="bundle-pill">&#10003; Free 4-Page PDF: The 30-Year Mortgage Lie</span>
           <span class="bundle-pill">&#10003; Instant Micro-Training Video</span>
           <span class="bundle-pill">&#10003; 100% Free | Zero Bank Jargon</span>
-        </div>
-
-        <div class="video-frame">
-          <video id="home-pitch-video" controls playsinline preload="none" poster="/assets/videos/mfm-home-pitch-poster.jpg" data-video-src="/assets/videos/mfm-home-pitch.mp4"></video>
         </div>
 
         <div class="mobile-cta-bar">
@@ -143,10 +163,10 @@
       </div>
 
       <div class="optin-card-wrap" id="optin-card">
-        <div class="card-elevated">
-          <div style="display:inline-block;background:#FFFBEB;border:1px solid #F59E0B;color:#9A3412;font-size:11px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;padding:4px 10px;border-radius:999px;margin-bottom:10px;">Free Homeowner Giveaway Bundle</div>
+        <div class="card-elevated home-optin-card">
+          <div style="display:inline-block;background:#FFFBEB;border:1px solid #F59E0B;color:#9A3412;font-size:10.5px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;padding:3px 9px;border-radius:999px;margin-bottom:8px;">Free Homeowner Giveaway Bundle</div>
           <h2 class="optin-title">Get <em>The 30-Year Mortgage Lie</em> PDF + Micro-Training Video</h2>
-          <p class="optin-sub">Enter your details below for instant access to the 4-page PDF guide and the companion micro-training video exposing how banks front-load your first 10 years of payments.</p>
+          <p class="optin-sub">Enter your details below for instant access to the 4-page PDF guide and companion micro-training video.</p>
 
           <form id="mfm-lead-form" novalidate>
             <input type="text" name="company_website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;height:0;width:0;" aria-hidden="true">
@@ -166,10 +186,10 @@
             <div id="mfm-lead-status" class="status-box" role="status"></div>
           </form>
 
-          <div style="display:flex;justify-content:center;gap:16px;margin-top:12px;font-size:11.5px;color:#64748B;font-weight:600;flex-wrap:wrap;">
+          <div style="display:flex;justify-content:center;gap:14px;margin-top:10px;font-size:11px;color:#64748B;font-weight:600;flex-wrap:wrap;">
             <span>&#128274; 100% Private</span>
             <span>&#9889; Instant Access</span>
-            <span>&#10003; No Credit Card Needed</span>
+            <span>&#10003; No Credit Card</span>
           </div>
         </div>
       </div>
