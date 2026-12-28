@@ -165,8 +165,8 @@
           <video id="upsell-course-video" controls playsinline preload="metadata" poster="/assets/videos/mfm-upsell-course-v2-poster.jpg" src="/assets/videos/mfm-upsell-course.mp4"><source src="/assets/videos/mfm-upsell-course.mp4" type="video/mp4"></video>
         </div>
         <div class="mobile-upsell-cta">
-          <button type="button" class="btn-copper" id="mobile-accept" style="display:none;">Yes! Claim My New Buyer Bonus ($37.00) &rarr;</button>
-          <a class="btn-copper" id="mobile-direct-cta" href="#offer-card">Claim My Reader Bonus Access ($37.00) &rarr;</a>
+          <button type="button" class="btn-copper" id="mobile-accept" style="display:none;">Yes! Claim My New Buyer Bonus &rarr;</button>
+          <a class="btn-copper" id="mobile-direct-cta" href="#offer-card">Claim My Reader Bonus Access &rarr;</a>
         </div>
       </div>
 
@@ -184,7 +184,7 @@
             <li><span class="check-icon">&#10003;</span><span><strong>BONUS: Full 42-Minute Uncut Masterclass</strong> (complete end-to-end training)</span></li>
             <li><span class="check-icon">&#10003;</span><span><strong>Direct Strategy Call Link</strong> with Replace Your University (our preferred coaching partner)</span></li>
           </ul>
-          <button type="button" class="btn-copper" id="accept">Yes! Claim My New Buyer Bonus for $37.00 &rarr;</button>
+          <button type="button" class="btn-copper" id="accept">Yes! Claim My New Buyer Bonus &rarr;</button>
           <p style="font-size:11.5px;color:var(--slate-500);text-align:center;margin:7px 0 0;">One-click bonus add using the card from your book order. No need to re-enter payment details.</p>
           <div class="status-box" id="status" role="status"></div>
           <button type="button" class="decline-link" id="decline">No thanks, take me straight to my book downloads</button>
@@ -210,7 +210,7 @@
               <label class="field-label" for="direct-email">Email Address</label>
               <input class="field-input" style="padding:10px 12px;" type="email" id="direct-email" name="email" autocomplete="email" required placeholder="you@example.com">
             </div>
-            <button type="submit" class="btn-copper" id="direct-buy">Claim My Reader Bonus Access for $37.00 &rarr;</button>
+            <button type="submit" class="btn-copper" id="direct-buy">Claim My Reader Bonus Access &rarr;</button>
             <p style="font-size:11.5px;color:var(--slate-500);text-align:center;margin:7px 0 0;">Secure one-time Stripe checkout. Unlocks right on your same private Member Hub.</p>
           </form>
           <div class="status-box" id="direct-status" role="status"></div>
@@ -316,7 +316,7 @@
         .catch(function (err) {
           accept.disabled = false;
           decline.disabled = false;
-          accept.textContent = "Yes! Add the Video Course for $37.00 \u2192";
+          accept.textContent = "Yes! Add the Video Course \u2192";
           setStatus((err.message || "Something went wrong.") + " Your book order is unaffected. You can continue to your downloads below.", "error");
         });
     });
@@ -355,7 +355,7 @@
         })
         .catch(function (err) {
           dBtn.disabled = false;
-          dBtn.textContent = "Get Instant Course Access for $37.00 \u2192";
+          dBtn.textContent = "Get Instant Course Access \u2192";
           setDStatus(err.message || "Checkout could not start. Please try again.", "error");
         });
     });
