@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mortgage Free Movement | Free Cheat Sheet: The 1-Page Mortgage Freedom Cheat Sheet</title>
-<meta name="description" content="What if paying off your mortgage within the next few years was possible without making extra payments or changing your lifestyle? Unlock The 1-Page Mortgage Freedom Cheat Sheet, a free 1-page visual reference for how mortgage interest works, the 4 numbers to know, and what to avoid, plus the Micro-Training Video.">
+<meta name="description" content="What if paying off your mortgage within the next few years was possible without making extra payments or changing your lifestyle? Unlock The 1-Page Mortgage Freedom Cheat Sheet, a free 1-page visual reference for how mortgage interest works, the 4 numbers to know, and what to avoid.">
 <meta property="og:title" content="Mortgage Free Movement | Free Cheat Sheet: The 1-Page Mortgage Freedom Cheat Sheet">
-<meta property="og:description" content="What if paying off your mortgage within the next few years was possible without making extra payments or changing your lifestyle? Unlock The 1-Page Mortgage Freedom Cheat Sheet, a free 1-page visual reference for how mortgage interest works, the 4 numbers to know, and what to avoid, plus the Micro-Training Video.">
+<meta property="og:description" content="What if paying off your mortgage within the next few years was possible without making extra payments or changing your lifestyle? Unlock The 1-Page Mortgage Freedom Cheat Sheet, a free 1-page visual reference for how mortgage interest works, the 4 numbers to know, and what to avoid.">
 <meta property="og:image" content="https://mortgagefreemovement.com/assets/images/mfm-flip-share-og-1200x630.jpg">
 <meta property="og:url" content="https://mortgagefreemovement.com/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Mortgage Free Movement | Free Cheat Sheet: The 1-Page Mortgage Freedom Cheat Sheet">
-<meta name="twitter:description" content="What if paying off your mortgage within the next few years was possible without making extra payments or changing your lifestyle? Unlock The 1-Page Mortgage Freedom Cheat Sheet, a free 1-page visual reference for how mortgage interest works, the 4 numbers to know, and what to avoid, plus the Micro-Training Video.">
+<meta name="twitter:description" content="What if paying off your mortgage within the next few years was possible without making extra payments or changing your lifestyle? Unlock The 1-Page Mortgage Freedom Cheat Sheet, a free 1-page visual reference for how mortgage interest works, the 4 numbers to know, and what to avoid.">
 <meta name="twitter:image" content="https://mortgagefreemovement.com/assets/images/mfm-flip-share-og-1200x630.jpg">
 <link rel="icon" href="/assets/images/mfm-flip-favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -126,6 +126,103 @@
   .mobile-cta-bar { display: block; margin-top: 10px; }
   .optin-card-wrap { margin-top: 4px; }
 }
+
+/* Cheat sheet blueprint hero */
+.cs-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.72fr);
+  gap: 30px;
+  align-items: center;
+}
+.cs-visual {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: 26px;
+  align-items: center;
+}
+.cs-mockup { position: relative; padding-top: 14px; }
+.cs-frame {
+  position: relative;
+  border-radius: 14px;
+  padding: 7px;
+  background: linear-gradient(160deg, #334155 0%, #0F172A 100%);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.04), 0 26px 60px rgba(0,0,0,0.55), 0 0 46px rgba(245, 158, 11, 0.22);
+  transform: rotate(-1.6deg);
+}
+.cs-frame img { display: block; width: 100%; height: auto; border-radius: 8px; background: #FBF8F3; }
+.cs-pill {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background: linear-gradient(135deg, #F59E0B, #C2410C);
+  color: #FFFFFF;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  padding: 5px 12px;
+  border-radius: 999px;
+  box-shadow: 0 8px 20px rgba(194, 65, 12, 0.45);
+  z-index: 2;
+}
+.cs-shortcuts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.cs-shortcuts li { display: flex; gap: 12px; align-items: flex-start; }
+.cs-ico {
+  flex: none;
+  width: 32px; height: 32px;
+  border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: #FCD34D;
+  font-weight: 800;
+  font-size: 13px;
+}
+.cs-shortcuts strong { display: block; color: #FFFFFF; font-size: 15px; margin-bottom: 2px; }
+.cs-shortcuts span.cs-txt { display: block; color: #CBD5E1; font-size: 13.5px; line-height: 1.45; }
+.cs-optin-eyebrow {
+  display: inline-block;
+  background: #FFFBEB; border: 1px solid #F59E0B; color: #9A3412;
+  font-size: 10.5px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 3px 9px; border-radius: 999px; margin-bottom: 8px;
+}
+.optin-title { font-size: 21px; line-height: 1.2; }
+.cs-reassure { text-align: center; font-size: 12px; color: #475569; font-weight: 600; margin-top: 10px; }
+@media (max-width: 1024px) and (min-width: 901px) {
+  .cs-visual { grid-template-columns: 210px minmax(0, 1fr); gap: 18px; }
+}
+@media (max-width: 900px) {
+  .cs-hero-grid { grid-template-columns: 1fr; gap: 18px; }
+  .cs-hero-grid .optin-card-wrap { order: -1; }
+  .cs-visual { grid-template-columns: 150px minmax(0, 1fr); gap: 14px; align-items: start; }
+  .cs-shortcuts { gap: 10px; }
+  .cs-shortcuts li { gap: 9px; }
+  .cs-ico { width: 26px; height: 26px; font-size: 11.5px; border-radius: 7px; }
+  .cs-shortcuts strong { font-size: 13.5px; }
+  .cs-shortcuts span.cs-txt { font-size: 12.5px; }
+  .cs-pill { font-size: 9px; padding: 4px 8px; }
+  .optin-title { font-size: 20px; }
+  .hero-dark { padding: 10px 0 20px; }
+  .home-optin-card { padding: 15px 16px; }
+  .home-optin-card .field-group { margin-bottom: 8px; }
+  .home-optin-card .consent-row { margin: 6px 0 9px; }
+}
+@media (max-width: 900px) {
+  .cs-visual { grid-template-columns: 1fr; gap: 18px; justify-items: center; }
+  .cs-mockup { width: 230px; max-width: 80%; }
+  .cs-shortcuts { width: 100%; }
+  .cs-pill { font-size: 10px; padding: 5px 11px; }
+}
+@media (max-width: 380px) {
+  .hero-header { margin-bottom: 8px; }
+  .hero-dark { padding-top: 8px; }
+  .home-optin-card { padding: 13px 15px; }
+  .home-optin-card .field-input { padding: 9px 12px; }
+  .cs-optin-eyebrow { margin-bottom: 6px; }
+  .optin-sub { margin-bottom: 8px; }
+}
 </style>
 </head>
 <body>
@@ -133,40 +230,48 @@
 <header class="site-header">
   <div class="wrap site-header-inner">
     <a class="brand-mark" href="/"><span class="brand-dot"></span>Mortgage Free Movement</a>
-    <a class="header-cta" href="#optin-card">Get Free Cheat Sheet + Video</a>
+    <a class="header-cta" href="#optin-card">Get the Free Cheat Sheet</a>
   </div>
 </header>
 
 <section class="hero-dark">
   <div class="wrap">
     <div class="hero-header">
-      <div class="eyebrow" style="margin-bottom:8px;">Free 1-Page Cheat Sheet + Micro-Training Video</div>
+      <div class="eyebrow" style="margin-bottom:8px;">Free 1-Page Cheat Sheet for Homeowners</div>
       <h1 class="hero-h1">What if paying off your mortgage within the next few years was possible without making extra payments or changing your lifestyle?</h1>
       <p class="hero-sub">There's an 'off the menu' banking tool with different rules that can legally make that happen.</p>
     </div>
 
-    <div class="home-hero-grid">
-      <div>
-        <div class="video-frame">
-          <video id="home-pitch-video" controls playsinline preload="none" poster="/assets/videos/mfm-home-pitch-poster.jpg" data-video-src="/assets/videos/mfm-home-pitch.mp4"></video>
+    <div class="cs-hero-grid">
+      <div class="cs-visual">
+        <div class="cs-mockup">
+          <span class="cs-pill">1-PAGE PDF | READ IN UNDER 5 MIN</span>
+          <div class="cs-frame">
+            <img src="/assets/images/mortgage-freedom-cheat-sheet.png" alt="The 1-Page Mortgage Freedom Cheat Sheet from Mortgage Free Movement" width="1275" height="1650">
+          </div>
         </div>
 
-        <div class="hero-bundle-pills">
-          <span class="bundle-pill">&#10003; Free Cheat Sheet: The 1-Page Mortgage Freedom Cheat Sheet</span>
-          <span class="bundle-pill">&#10003; Instant Micro-Training Video</span>
-          <span class="bundle-pill">&#10003; 100% Free | Zero Bank Jargon</span>
-        </div>
-
-        <div class="mobile-cta-bar">
-          <a class="btn-copper" href="#optin-card">Unlock My Free Cheat Sheet + Video &rarr;</a>
-        </div>
+        <ul class="cs-shortcuts">
+          <li>
+            <span class="cs-ico">1</span>
+            <div><strong>The #1 Mistake</strong><span class="cs-txt">Why sending random extra payments locks up your cash and refinancing resets your interest clock back to day one.</span></div>
+          </li>
+          <li>
+            <span class="cs-ico">2</span>
+            <div><strong>The 4 Numbers to Check</strong><span class="cs-txt">The exact benchmarks on your statement to review in under 5 minutes so you see where your payment really goes.</span></div>
+          </li>
+          <li>
+            <span class="cs-ico">3</span>
+            <div><strong>The Daily-Balance Shift</strong><span class="cs-txt">How an off-the-menu banking tool puts your normal everyday cash flow to work instead of a 30-year schedule.</span></div>
+          </li>
+        </ul>
       </div>
 
       <div class="optin-card-wrap" id="optin-card">
         <div class="card-elevated home-optin-card">
-          <div style="display:inline-block;background:#FFFBEB;border:1px solid #F59E0B;color:#9A3412;font-size:10.5px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;padding:3px 9px;border-radius:999px;margin-bottom:8px;">Free Homeowner Giveaway Bundle</div>
-          <h2 class="optin-title">Get <em>The 1-Page Mortgage Freedom Cheat Sheet</em> + Micro-Training Video</h2>
-          <p class="optin-sub">Enter your details below for instant access to your free 1-page cheat sheet, a quick visual reference you can scan in minutes, and the companion micro-training video.</p>
+          <div class="cs-optin-eyebrow">Free 1-Page Cheat Sheet</div>
+          <h2 class="optin-title">Where should I send your free cheat sheet?</h2>
+          <p class="optin-sub">Enter your first name and email for instant access to your 1-page visual reference.</p>
 
           <form id="mfm-lead-form" novalidate>
             <input type="text" name="company_website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;height:0;width:0;" aria-hidden="true">
@@ -180,17 +285,13 @@
             </div>
             <label class="consent-row">
               <input type="checkbox" name="consent" checked required>
-              <span>Yes, send me my free copy of <em>The 1-Page Mortgage Freedom Cheat Sheet</em> + Micro-Training Video and educational updates from Mortgage Free Movement. Unsubscribe anytime.</span>
+              <span>Yes, send me my free copy of <em>The 1-Page Mortgage Freedom Cheat Sheet</em> and educational updates from Mortgage Free Movement. Unsubscribe anytime.</span>
             </label>
-            <button type="submit" class="btn-copper" id="lead-submit">Send My Free Cheat Sheet + Video &rarr;</button>
+            <button type="submit" class="btn-copper" id="lead-submit">Send Me My Free Copy &rarr;</button>
             <div id="mfm-lead-status" class="status-box" role="status"></div>
           </form>
 
-          <div style="display:flex;justify-content:center;gap:14px;margin-top:10px;font-size:11px;color:#64748B;font-weight:600;flex-wrap:wrap;">
-            <span>&#128274; 100% Private</span>
-            <span>&#9889; Instant Access</span>
-            <span>&#10003; No Credit Card</span>
-          </div>
+          <div class="cs-reassure">100% free. Unsubscribe anytime with one click.</div>
         </div>
       </div>
     </div>
@@ -210,7 +311,7 @@
         <p style="font-size:15.5px;color:var(--slate-600);margin-bottom:18px;">
           In the first decade of a traditional 30-year mortgage, <strong>70% to 86% of your payment goes straight to bank profit</strong>, leaving only a tiny sliver to reduce what you actually owe. That is why hardworking families pay on time for years and stare at a balance that barely moved.
         </p>
-        <a class="btn-copper" href="#optin-card" style="width:auto;padding:13px 26px;">Get the Free 1-Page Cheat Sheet + Video &rarr;</a>
+        <a class="btn-copper" href="#optin-card" style="width:auto;padding:13px 26px;">Send Me My Free Copy &rarr;</a>
       </div>
 
       <div class="card" style="border-top:4px solid var(--copper-500);">
@@ -251,58 +352,6 @@
   </div>
 </section>
 
-<!-- 3-POINT HOMEOWNER BREAKDOWN -->
-<section class="section">
-  <div class="wrap">
-    <div style="text-align:center;max-width:700px;margin:0 auto 36px;">
-      <div class="section-kicker">Inside Your Free Bundle</div>
-      <h2 class="section-title">See the Whole Picture on One Page</h2>
-      <p class="section-lead" style="margin:0 auto;">Your 1-page cheat sheet and companion micro-training video speak straight to homeowners with zero confusing banking jargon. No reading fatigue: you can scan the whole page in minutes.</p>
-    </div>
-
-    <div class="grid-3">
-      <div class="card" style="border-top:4px solid var(--copper-500);">
-        <div style="width:36px;height:36px;border-radius:10px;background:var(--slate-900);color:var(--copper-400);font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:14px;">1</div>
-        <h3 style="font-size:18px;margin-bottom:8px;">The Interest Reality at a Glance</h3>
-        <p style="font-size:14.5px;color:var(--slate-600);margin:0;">See how a standard mortgage front-loads interest in the early years, side by side with a banking tool that calculates interest on your daily balance.</p>
-      </div>
-
-      <div class="card" style="border-top:4px solid var(--copper-500);">
-        <div style="width:36px;height:36px;border-radius:10px;background:var(--slate-900);color:var(--copper-400);font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:14px;">2</div>
-        <h3 style="font-size:18px;margin-bottom:8px;">The 4 Numbers Every Homeowner Should Know</h3>
-        <p style="font-size:14.5px;color:var(--slate-600);margin:0;">Your principal-to-interest ratio, effective interest drain, idle cash gap, and cash-flow buffer, each with a simple cue you can work out from your latest statement.</p>
-      </div>
-
-      <div class="card" style="border-top:4px solid var(--emerald-500);">
-        <div style="width:36px;height:36px;border-radius:10px;background:var(--slate-900);color:var(--emerald-500);font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:14px;">3</div>
-        <h3 style="font-size:18px;margin-bottom:8px;">The Off-the-Menu Banking Tool</h3>
-        <p style="font-size:14.5px;color:var(--slate-600);margin:0;">Discover the little-known banking structure exposed by a courageous former bank VP that calculates interest differently and lets your everyday cash flow work for you.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- WHAT'S INSIDE THE FREE BUNDLE -->
-<section class="section section-dark">
-  <div class="wrap">
-    <div class="grid-2" style="align-items:center;">
-      <div style="display:flex;justify-content:center;">
-        <img src="/assets/images/mortgage-freedom-cheat-sheet.png" alt="The 1-Page Mortgage Freedom Cheat Sheet, a free visual reference" width="290" height="375" style="border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,0.5);border:1px solid rgba(245,158,11,0.35);">
-      </div>
-      <div>
-        <div class="eyebrow">100% Free Instant Download</div>
-        <h2 class="section-title" style="color:#FFFFFF;">Unlock Your 1-Page Cheat Sheet and the Micro-Training Video Today</h2>
-        <ul class="check-list" style="margin:20px 0 24px;color:#E2E8F0;">
-          <li><span class="check-icon">&#10003;</span><span><strong>The 1-Page Mortgage Freedom Cheat Sheet:</strong> A quick visual reference covering the interest reality at a glance, the 4 numbers every homeowner should know, and what works vs. what traps you.</span></li>
-          <li><span class="check-icon">&#10003;</span><span><strong>Instant Micro-Training Video:</strong> A fast 2-minute visual walkthrough on the very next page showing how the banking structure works in everyday terms.</span></li>
-          <li><span class="check-icon">&#10003;</span><span><strong>Bonus Access to the Interactive Payoff Calculator:</strong> Test your own loan numbers right from the confirmation page.</span></li>
-        </ul>
-        <a class="btn-copper" href="#optin-card" style="width:auto;padding:15px 28px;">Send Me the Free Cheat Sheet + Video &rarr;</a>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- FAQ ACCORDION -->
 <section class="section">
   <div class="wrap-narrow">
@@ -312,8 +361,8 @@
     </div>
     <div class="faq-list">
       <details class="faq-item" open>
-        <summary>Are The 1-Page Mortgage Freedom Cheat Sheet and the Micro-Training Video really free?</summary>
-        <div class="faq-body">Yes. Enter your first name and email above and you are taken immediately to the download page where you can watch the micro-training video and download the 1-page cheat sheet right away, with no credit card required. You can scan the whole page in minutes.</div>
+        <summary>Is The 1-Page Mortgage Freedom Cheat Sheet really free?</summary>
+        <div class="faq-body">Yes. Enter your first name and email above and you are taken immediately to the download page where you can download the 1-page cheat sheet right away, with no credit card required. You can scan the whole page in minutes.</div>
       </details>
       <details class="faq-item">
         <summary>Do I need to earn more money or give up my current lifestyle?</summary>
@@ -419,12 +468,12 @@
         });
       })
       .then(function () {
-        setStatus("Success! Taking you to your Free Cheat Sheet + Micro-Training Video...", "success");
+        setStatus("Success! Taking you to your free cheat sheet...", "success");
         window.location.href = "/thank-you/?name=" + encodeURIComponent(firstName) + "&email=" + encodeURIComponent(email);
       })
       .catch(function (err) {
         submitBtn.disabled = false;
-        submitBtn.textContent = "Send My Free Cheat Sheet + Video \u2192";
+        submitBtn.textContent = "Send Me My Free Copy \u2192";
         setStatus(err.message || "Something went wrong. Please try again in a moment.", "error");
       });
   });
