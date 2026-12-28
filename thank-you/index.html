@@ -59,6 +59,20 @@
 }
 .mobile-ty-cta { display: none; margin-top: 12px; }
 @media (max-width: 900px) { .mobile-ty-cta { display: block; } }
+
+/* Desktop above-the-fold video lift */
+@media (min-width: 901px) {
+  .flash-banner { padding: 8px 0 !important; }
+  .flash-banner .wrap { gap: 10px !important; }
+  .flash-banner-text { display: flex; align-items: center; gap: 10px; flex-wrap: nowrap; }
+  .flash-banner-meta { margin-bottom: 0 !important; flex-shrink: 0; }
+  .flash-banner-msg { font-size: 13px !important; line-height: 1.3 !important; }
+  .hero-dark { padding: 14px 0 24px !important; }
+  .hero-dark .hero-grid { align-items: start !important; gap: 28px !important; }
+  .hero-dark .eyebrow { font-size: 11px !important; padding: 4px 12px !important; margin-bottom: 8px !important; }
+  .ty-h1 { font-size: clamp(22px, 2.05vw, 28px) !important; line-height: 1.12 !important; margin-bottom: 6px !important; }
+  .ty-sub { font-size: 13.5px !important; line-height: 1.35 !important; margin: 0 0 10px !important; }
+}
 </style>
 <style id="checklist-bridge">
 .checklist-actions { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
@@ -75,13 +89,13 @@
 <!-- PROMINENT FLASHING STEP 1 COMPLETE BANNER -->
 <div class="flash-banner" role="region" aria-label="Step 1 Complete confirmation">
   <div class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;">
-    <div style="flex:1;min-width:260px;">
-      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:5px;">
+    <div class="flash-banner-text" style="flex:1;min-width:260px;">
+      <div class="flash-banner-meta" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:4px;">
         <span class="flash-pill">&#10003; Your Free Cheat Sheet Is Ready</span>
         <span id="ty-greet" style="font-size:14px;font-weight:800;color:#FEF3C7;">You're In!</span>
       </div>
-      <div style="font-size:14px;line-height:1.45;color:#ECFDF5;">
-        <strong>Your free copy of <em>The 1-Page Mortgage Freedom Cheat Sheet</em> is heading to your email inbox right now.</strong> Download it here and scan it in minutes. Then get the full <em>FLIP Method</em> for $4.99.
+      <div class="flash-banner-msg" style="font-size:13.5px;line-height:1.35;color:#ECFDF5;">
+        <strong>Your free <em>1-Page Mortgage Freedom Cheat Sheet</em> is heading to your inbox now.</strong> Download it here or grab <em>The FLIP Method</em> for $4.99.
       </div>
     </div>
     <div class="checklist-actions">
@@ -97,8 +111,8 @@
     <div class="hero-grid" style="align-items:center;">
       <div>
         <div class="eyebrow" style="background:rgba(217,119,6,0.22);border-color:#F59E0B;color:#FEF3C7;font-size:12px;padding:6px 14px;">&#9654; Your Cheat Sheet Is Ready | Watch Your Free Micro-Training Now</div>
-        <h1 class="ty-h1">Watch the 2-Minute Micro-Training: How the Off-the-Menu Banking Tool Flips the Math</h1>
-        <p style="font-size:14px;color:#CBD5E1;margin:0 0 12px;">Press play below, look over your 1-page cheat sheet, then grab the complete step-by-step playbook right next to it.</p>
+        <h1 class="ty-h1">How the Off-the-Menu Banking Tool Flips the Math</h1>
+        <p class="ty-sub" style="font-size:13.5px;color:#CBD5E1;margin:0 0 10px;">Press play below, scan your cheat sheet, then grab the full playbook on the right.</p>
         <div class="video-frame">
           <video id="micro-training-video" controls playsinline preload="metadata" poster="/assets/videos/mfm-micro-training-poster.jpg" src="/assets/videos/mfm-micro-training.mp4"><source src="/assets/videos/mfm-micro-training.mp4" type="video/mp4"></video>
         </div>
