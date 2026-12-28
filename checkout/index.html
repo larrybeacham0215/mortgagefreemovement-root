@@ -137,7 +137,7 @@
             </label>
           </div>
 
-          <button type="submit" class="btn-copper" id="pay-btn">Continue to Secure Checkout ($4.99) &rarr;</button>
+          <button type="submit" class="btn-copper" id="pay-btn">Continue to Secure Checkout &rarr;</button>
           <div id="status" class="status-box" role="status"></div>
 
           <div class="trust-strip">
@@ -239,7 +239,7 @@
   function syncTotal() {
     var price = audio.checked ? "$16.99" : "$4.99";
     total.textContent = price;
-    btn.textContent = "Continue to Secure Checkout (" + price + ") \u2192";
+    btn.textContent = "Continue to Secure Checkout \u2192";
     audioRow.style.display = audio.checked ? "flex" : "none";
     bumpBox.classList.toggle("selected", audio.checked);
     note.textContent = audio.checked
@@ -282,7 +282,7 @@
       })
       .catch(function (err) {
         btn.disabled = false;
-        btn.textContent = "Continue to Secure Checkout (" + (audio.checked ? "$16.99" : "$4.99") + ") \u2192";
+        btn.textContent = "Continue to Secure Checkout \u2192";
         setStatus(err.message || "Checkout could not start. Please try again.", "error");
       });
   });
