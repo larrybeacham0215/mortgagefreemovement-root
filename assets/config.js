@@ -8,5 +8,5 @@ window.MFM_CONFIG = {
   LEAD_FUNCTION: "root-lead",
   SOURCE: "root",
   // Meta Pixel ID. Leave empty to keep the Meta Pixel and Conversions API switched off.
-  META_PIXEL_ID: ""
+  META_PIXEL_ID: "4582777108602144"
 };
