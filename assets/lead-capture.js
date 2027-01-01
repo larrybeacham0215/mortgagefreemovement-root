@@ -1,4 +1,4 @@
-// Mortgage Free Movement — root site free-class lead capture.
+// Mortgage Free Movement, root site free-class lead capture.
 // Posts to the Supabase `root-lead` Edge Function (source "root"), which records
 // the lead, adds the Brevo contact, and sends the welcome email. Never fakes success.
 (function () {
@@ -28,7 +28,7 @@
     var consent = !!(consentBox && consentBox.checked);
 
     if (!firstName) return setStatus("Please add your first name so we know what to call you.", "error");
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return setStatus("That email doesn't look quite right — please check it and try again.", "error");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return setStatus("That email doesn't look quite right. Please check it and try again.", "error");
     if (!consent) return setStatus("Please tick the consent box so we can email your class access.", "error");
 
     var utm = {};
@@ -66,8 +66,8 @@
       .then(function (data) {
         setStatus(
           data.duplicate
-            ? "You're already registered — watch your inbox for your free class access."
-            : "You're in. Watch your inbox — your free class access is on its way. If you don't see it in a few minutes, check spam/promotions.",
+            ? "You're already registered. Watch your inbox for your free class access."
+            : "You're in. Watch your inbox. Your free class access is on its way. If you don't see it in a few minutes, check spam/promotions.",
           "success"
         );
         form.reset();

@@ -272,7 +272,16 @@
         apikey: cfg.SUPABASE_ANON_KEY,
         Authorization: "Bearer " + cfg.SUPABASE_ANON_KEY
       },
-      body: JSON.stringify({ first_name: first, email: email, audiobook: audio.checked })
+      body: JSON.stringify((function () {
+        var a = window.mfmGetAttribution ? window.mfmGetAttribution() : {};
+        var u = a.utm || {};
+        return {
+          first_name: first, email: email, audiobook: audio.checked,
+          ad: a.ad || "", visitor_id: a.visitor_id || "",
+          utm_source: u.utm_source || "", utm_medium: u.utm_medium || "",
+          utm_campaign: u.utm_campaign || "", utm_content: u.utm_content || ""
+        };
+      })())
     })
       .then(function (r) {
         return r.json().catch(function () { return {}; }).then(function (d) {
@@ -288,5 +297,6 @@
   });
 })();
 </script>
+<script src="/assets/mfm-track.js"></script>
 </body>
 </html>

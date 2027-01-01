@@ -1,5 +1,5 @@
 (function () {
-  var EMAIL_RE = /^[^s@]+@[^s@]+.[^s@]{2,}$/;
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
   function cfg() {
     var a = window.MFM_CONFIG || {};
@@ -12,7 +12,7 @@
 
   function endpoint() {
     var c = cfg();
-    if (c.url) return String(c.url).replace(//$/, "") + "/functions/v1/lead";
+    if (c.url) return String(c.url).replace(/\/$/, "") + "/functions/v1/lead";
     return "";
   }
 
