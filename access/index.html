@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/mfm-brand.css">
+<link rel="stylesheet" href="/assets/mfm-brand.css?v=20270101-2">
 <style>
 .hub-section {
   background: var(--white);
@@ -160,7 +160,7 @@
   </div>
 </footer>
 
-<script src="/assets/config.js"></script>
+<script src="/assets/config.js?v=20270101-2"></script>
 <script>
 (function () {
   var cfg = window.MFM_CONFIG || {};
@@ -226,7 +226,7 @@
           }
 
           if (d.audiobook) {
-            h += '<section class="hub-section" id="audiobook"><div class="section-kicker">Unlocked Complete Audiobook</div><h2>The FLIP Method - Audiobook</h2>';
+            h += '<section class="hub-section" id="audiobook"><div class="section-kicker">Unlocked Complete Audiobook</div><h2>The FLIP Method Audiobook</h2>';
             if (d.audiobook.full && d.audiobook.full.download) {
               h += '<p style="margin-bottom:18px;"><a class="btn-emerald" href="' + esc(d.audiobook.full.download) + '">&#11015; Download Full Audiobook File</a></p>';
             }
@@ -240,7 +240,7 @@
           }
 
           if (d.course) {
-            h += '<section class="hub-section" id="course"><div class="section-kicker">Unlocked HD Video Course</div><h2>The FLIP Method - Companion Course</h2>';
+            h += '<section class="hub-section" id="course"><div class="section-kicker">Unlocked HD Video Course</div><h2>The FLIP Method Companion Course</h2><p>All 11 HD Video Lessons, 41.5 minutes, and 11 Printable Action Worksheets</p>';
             (d.course.lessons || []).forEach(function (l) {
               h += '<div class="lesson-row"><strong>Lesson ' + esc(l.n) + ': ' + esc(l.title) + '</strong>'
                 + (l.goes_with ? ' <span style="font-size:12.5px;color:var(--slate-500);">(' + esc(l.goes_with) + ')</span>' : '')
@@ -255,10 +255,10 @@
             var isAudio = l.item === "audiobook";
             h += '<section class="locked-card" id="' + esc(l.item) + '">'
               + '<div style="font-size:11px;font-weight:800;color:var(--copper-400);text-transform:uppercase;letter-spacing:0.12em;margin-bottom:6px;">Optional Library Upgrade</div>'
-              + '<h2>&#128274; ' + (isAudio ? "The FLIP Method - Complete Audiobook" : "The FLIP Method - Companion Video Course") + '</h2>'
+              + '<h2>&#128274; ' + (isAudio ? "The FLIP Method Complete Audiobook" : "The FLIP Method Companion Video Course") + '</h2>'
               + (isAudio
                 ? '<p style="color:#CBD5E1;margin:0 0 14px;">Listen chapter by chapter right in your browser or download the complete 2.5-hour unabridged audiobook to your phone.</p>'
-                : '<p style="color:#CBD5E1;margin:0 0 14px;">Unlock all 11 HD Video Lessons and all 11 printable one-page action worksheets.</p>')
+                : '<p style="color:#CBD5E1;margin:0 0 14px;">Unlock the course: All 11 HD Video Lessons, 41.5 minutes, and 11 Printable Action Worksheets.</p>')
               + '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px;">'
               + '<button type="button" class="btn-copper unlock-btn" data-item="' + esc(l.item) + '" style="width:auto;padding:13px 24px;">Unlock Now &rarr;</button>'
               + '<span style="font-size:12.5px;color:#94A3B8;">$' + (l.price_cents / 100).toFixed(0) + ' one-time. Secure Stripe checkout. Returns straight here unlocked.</span>'
@@ -313,6 +313,6 @@
   load();
 })();
 </script>
-<script src="/assets/mfm-track.js"></script>
+<script src="/assets/mfm-track.js?v=20270101-2"></script>
 </body>
 </html>

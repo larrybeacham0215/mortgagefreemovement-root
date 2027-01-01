@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The FLIP Method Companion Video Course | Mortgage Free Movement</title>
-<meta name="description" content="Upgrade your copy of The FLIP Method with all 11 HD Video Lessons, 11 Action Worksheets, for $37 one-time.">
+<meta name="description" content="Upgrade your copy of The FLIP Method with All 11 HD Video Lessons, 41.5 minutes, and 11 Printable Action Worksheets, for $37 one-time.">
 <meta property="og:title" content="The FLIP Method Companion Video Course | Mortgage Free Movement">
-<meta property="og:description" content="Upgrade your copy of The FLIP Method with all 11 HD Video Lessons, 11 Action Worksheets, for $37 one-time.">
+<meta property="og:description" content="Upgrade your copy of The FLIP Method with All 11 HD Video Lessons, 41.5 minutes, and 11 Printable Action Worksheets, for $37 one-time.">
 <meta property="og:image" content="https://mortgagefreemovement.com/assets/images/mfm-flip-share-og-1200x630.jpg">
 <meta property="og:url" content="https://mortgagefreemovement.com/upsell/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The FLIP Method Companion Video Course | Mortgage Free Movement">
-<meta name="twitter:description" content="Upgrade your copy of The FLIP Method with all 11 HD Video Lessons, 11 Action Worksheets, for $37 one-time.">
+<meta name="twitter:description" content="Upgrade your copy of The FLIP Method with All 11 HD Video Lessons, 41.5 minutes, and 11 Printable Action Worksheets, for $37 one-time.">
 <meta name="twitter:image" content="https://mortgagefreemovement.com/assets/images/mfm-flip-share-og-1200x630.jpg">
 <link rel="icon" href="/assets/images/mfm-flip-favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/mfm-brand.css">
+<link rel="stylesheet" href="/assets/mfm-brand.css?v=20270101-2">
 <style>
 .upsell-h1 {
   font-family: var(--font-serif);
@@ -159,7 +159,7 @@
         <div class="eyebrow" id="hero-eyebrow" style="background:rgba(217,119,6,0.22);border-color:#F59E0B;color:#FEF3C7;">Special New Buyer Bonus | Exclusive Reader Reward</div>
         <h1 class="upsell-h1">Your Exclusive New Buyer Bonus: Watch Every Step of <em>The FLIP Method</em> Come Alive on Screen</h1>
         <p class="upsell-sub" style="font-size:14px;color:#CBD5E1;margin:0 0 12px;">
-          Because you just invested in <em>The FLIP Method</em>, you unlocked special bonus access to the complete 11-Lesson HD Video Course and all 11 printable action worksheets.
+          Because you just invested in <em>The FLIP Method</em>, you unlocked special bonus access. The course includes all 11 HD Video Lessons, 41.5 minutes, and 11 Printable Action Worksheets.
         </p>
         <div class="video-frame upsell-video-frame">
           <video id="upsell-course-video" controls playsinline preload="metadata" poster="/assets/videos/mfm-upsell-course-v2-poster.jpg" src="/assets/videos/mfm-upsell-course.mp4"><source src="/assets/videos/mfm-upsell-course.mp4" type="video/mp4"></video>
@@ -167,41 +167,24 @@
       </div>
 
       <div id="offer-card">
-        <!-- MODE A: POST-CHECKOUT ONE-CLICK UPSELL (?session_id=...) -->
-        <div class="card-elevated" id="post-checkout-card" style="display:none;border-top:5px solid var(--copper-500);padding:20px 22px;">
+        <!-- Single course offer: one-click after purchase, otherwise standard Stripe checkout -->
+        <div class="card-elevated" id="post-checkout-card" style="display:block;border-top:5px solid var(--copper-500);padding:20px 22px;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
             <span style="font-size:11px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:var(--copper-600);">Special New Buyer Bonus</span>
             <span style="font-size:12px;font-weight:800;color:#065F46;background:#ECFDF5;padding:4px 10px;border-radius:999px;">$37 Bonus Access</span>
           </div>
           <h2 class="serif" style="font-size:21px;margin-bottom:8px;">Unlock Your New Buyer Bonus: The FLIP Method Video Course</h2>
           <ul class="check-list" style="margin:10px 0 14px;font-size:13px;gap:8px;">
-            <li><span class="check-icon">&#10003;</span><span><strong>All 11 HD Video Lessons</strong> (41.5 minutes, chapter-by-chapter visual walkthrough)</span></li>
-            <li><span class="check-icon">&#10003;</span><span><strong>11 One-Page Action Worksheets</strong> (printable PDFs to map your own loan numbers)</span></li>
+            <li><span class="check-icon">&#10003;</span><span><strong>All 11 HD Video Lessons, 41.5 minutes, and 11 Printable Action Worksheets</strong></span></li>
             <li><span class="check-icon">&#10003;</span><span><strong>Direct Strategy Call Link</strong> with Replace Your University (our preferred coaching partner)</span></li>
           </ul>
           <button type="button" class="btn-copper" id="accept">Yes! Claim My New Buyer Bonus &rarr;</button>
           <p class="price-under-cta" style="font-size:13px;color:var(--slate-700);text-align:center;margin:8px 0 0;font-weight:700;">$37 one-time</p>
-          <p style="font-size:11.5px;color:var(--slate-500);text-align:center;margin:4px 0 0;">One-click bonus add using the card from your book order. No need to re-enter payment details.</p>
+          <p id="payment-note" style="font-size:11.5px;color:var(--slate-500);text-align:center;margin:4px 0 0;">One-click bonus add using the card from your book order. No need to re-enter payment details.</p>
           <div class="status-box" id="status" role="status"></div>
           <button type="button" class="decline-link" id="decline">No thanks, take me straight to my book downloads</button>
         </div>
 
-        <!-- MODE B: DIRECT QR-CODE / STANDALONE READER BONUS CHECKOUT -->
-        <div class="card-elevated" id="direct-offer-card" style="border-top:5px solid var(--copper-500);padding:20px 22px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-            <span style="font-size:11px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:var(--copper-600);">Special Reader Bonus Offer</span>
-            <span style="font-size:12px;font-weight:800;color:#065F46;background:#ECFDF5;padding:4px 10px;border-radius:999px;">$37 Bonus Access</span>
-          </div>
-          <h2 class="serif" style="font-size:21px;margin-bottom:8px;">Unlock Your Reader Bonus: The FLIP Method Video Course</h2>
-          <ul class="check-list" style="margin:8px 0 12px;font-size:13px;gap:7px;">
-            <li><span class="check-icon">&#10003;</span><span><strong>11 HD Video Lessons</strong> following the book chapter by chapter</span></li>
-            <li><span class="check-icon">&#10003;</span><span><strong>11 Printable Action Worksheets</strong> (printable PDFs to map your own loan numbers)</span></li>
-          </ul>
-          <button type="button" class="btn-copper" id="direct-buy">Claim My Reader Bonus Access &rarr;</button>
-          <p class="price-under-cta" style="font-size:13px;color:var(--slate-700);text-align:center;margin:8px 0 0;font-weight:700;">$37 one-time</p>
-          <p style="font-size:11.5px;color:var(--slate-500);text-align:center;margin:4px 0 0;">Secure one-time Stripe checkout. Unlocks right on your same private Member Hub.</p>
-          <div class="status-box" id="direct-status" role="status"></div>
-        </div>
       </div>
     </div>
   </div>
@@ -212,7 +195,7 @@
   <div class="wrap">
     <div style="text-align:center;max-width:720px;margin:0 auto 30px;">
       <div class="section-kicker">Inside the Companion Course</div>
-      <h2 class="section-title">All 11 HD Video Lessons + 11 Printable Worksheets</h2>
+      <h2 class="section-title">All 11 HD Video Lessons, 41.5 minutes, and 11 Printable Action Worksheets</h2>
       <p class="section-lead" style="margin:0 auto;">Every lesson pairs a focused HD walkthrough with a matching one-page PDF worksheet so you can apply the HELOC and FLIP Method math directly to your own mortgage.</p>
     </div>
 
@@ -253,19 +236,17 @@
   </div>
 </footer>
 
-<script src="/assets/config.js"></script>
+<script src="/assets/config.js?v=20270101-2"></script>
 <script>
 (function () {
   var cfg = window.MFM_CONFIG || {};
   var sid = (new URLSearchParams(window.location.search).get("session_id") || "").trim();
   var postCard = document.getElementById("post-checkout-card");
-  var directCard = document.getElementById("direct-offer-card");
-  var heroEyebrow = document.getElementById("hero-eyebrow");
+    var heroEyebrow = document.getElementById("hero-eyebrow");
 
   if (sid) {
     document.title = "Order Confirmed | Add The FLIP Method Video Course";
     postCard.style.display = "block";
-    directCard.style.display = "none";
     if (heroEyebrow) heroEyebrow.textContent = "Special New Buyer Bonus | Exclusive One-Click Reward";
 
     var status = document.getElementById("status");
@@ -303,16 +284,18 @@
         .catch(function (err) {
           accept.disabled = false;
           decline.disabled = false;
-          accept.textContent = "Yes! Add the Video Course \u2192";
+          accept.textContent = "Yes! Claim My New Buyer Bonus \u2192";
           setStatus((err.message || "Something went wrong.") + " Your book order is unaffected. You can continue to your downloads below.", "error");
         });
     });
   } else {
-    postCard.style.display = "none";
-    directCard.style.display = "block";
+    postCard.style.display = "block";
 
-    var dStatus = document.getElementById("direct-status");
-    var dBtn = document.getElementById("direct-buy");
+    var dStatus = document.getElementById("status");
+    var dBtn = document.getElementById("accept");
+    var directDecline = document.getElementById("decline");
+    document.getElementById("payment-note").textContent = "Secure one-time Stripe checkout. Unlocks right on your same private Member Hub.";
+    directDecline.addEventListener("click", function () { window.location.href = "/access/"; });
     function setDStatus(m, k) { dStatus.textContent = m; dStatus.setAttribute("data-kind", k); dStatus.style.display = "block"; }
 
     dBtn.addEventListener("click", function () {
@@ -349,13 +332,13 @@
         })
         .catch(function (err) {
           dBtn.disabled = false;
-          dBtn.textContent = "Claim My Reader Bonus Access \u2192";
+          dBtn.textContent = "Yes! Claim My New Buyer Bonus \u2192";
           setDStatus(err.message || "Checkout could not start. Please try again.", "error");
         });
     });
   }
 })();
 </script>
-<script src="/assets/mfm-track.js"></script>
+<script src="/assets/mfm-track.js?v=20270101-2"></script>
 </body>
 </html>
