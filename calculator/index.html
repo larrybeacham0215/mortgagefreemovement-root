@@ -254,13 +254,14 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
           <div class="res-txt" id="o-sofar-txt"></div>
         </div>
 
-        <div class="next">
-          <h3>Bring these numbers to your free call</h3>
-          <p>Walk through your own numbers with a discovery specialist from our preferred partner, Replace Your University, and ask your questions. It is an education and coaching conversation about your situation, not a loan offer. The button opens their booking page in a new tab.</p>
-          <p class="ref-disc" style="color:var(--navy-deep)">Full disclosure: I may receive a referral fee if you work with Replace Your University, a preferred partner of mine.</p>
-<a class="btn-cta" id="cta-book" href="https://rym.replaceyouruniversity.com/learn-the-rym-strategy?linkId=lp_345806&amp;sourceId=larry-beacham&amp;tenantId=ryupartners" target="_blank" rel="noopener">Book your free call</a><br>
-          <a class="alt" id="cta-ebook-alt" href="/checkout/">Or get The FLIP Method ebook</a>
-        </div>
+      </div>
+
+      <div class="next">
+        <h3>Bring these numbers to your free call</h3>
+        <p>Walk through your own numbers with a discovery specialist from our preferred partner, Replace Your University, and ask your questions. It is an education and coaching conversation about your situation, not a loan offer. The button opens their booking page in a new tab.</p>
+        <p class="ref-disc" style="color:rgba(255,255,255,.9)">Full disclosure: I may receive a referral fee if you work with Replace Your University, a preferred partner of mine.</p>
+<a class="btn-cta" id="cta-book" href="https://rym.replaceyouruniversity.com/learn-the-rym-strategy?linkId=lp_345806&amp;sourceId=larry-beacham&amp;tenantId=ryupartners&amp;affS1=calculator&amp;utm_content=calculator" target="_blank" rel="noopener">Book your free call</a><br>
+        <a class="alt" id="cta-ebook-alt" href="/checkout/">Or get The FLIP Method ebook</a>
       </div>
     </div>
   </div>
@@ -297,14 +298,15 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
   if(partner){
     var cta=document.getElementById('cta-book');
     if(cta){
-      cta.href='https://rym.replaceyouruniversity.com/learn-the-rym-strategy?linkId=lp_345806&sourceId='+encodeURIComponent(partner)+'&tenantId=ryupartners';
+      cta.href='https://rym.replaceyouruniversity.com/learn-the-rym-strategy?linkId=lp_345806&sourceId='+encodeURIComponent(partner)+'&tenantId=ryupartners&affS1=calculator&utm_content=calculator';
     }
     var alt=document.getElementById('cta-ebook-alt');
     if(alt) alt.style.display='none';
     root.classList.add('unlocked');
   } else {
-    var ok=/[?&]ready=1(&|$)/.test(q);
+    var ok=/[?&](?:ready|unlocked)=1(&|$)/.test(q);
     try{ if(localStorage.getItem(KEY)==='1') ok=true; }catch(e){}
+    try{ if((sessionStorage.getItem('mfm_lead_email')||'').trim() || (sessionStorage.getItem('ms_lead_email')||'').trim()) ok=true; }catch(e){}
     if(ok) unlock();
   }
   // fallback: unlock if the embedded form reports a submission
